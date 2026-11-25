@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "classify_result",
+  "description": "문의 분류 결과. 답변 가능 여부에 따라 missing_info 규칙이 달라진다.",
+  "type": "object",
+  "properties": {
+    "category": {
+      "type": "string",
+      "enum": ["배송", "품질", "상품설명", "환불·교환", "기타"]
+    },
+    "answerable": {
+      "type": "boolean"
+    },
+    "missing_info": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "required": ["category", "answerable", "missing_info"],
+  "additionalProperties": false,
+  "if": {
+    "properties": { "answerable": { "const": true } }
+  },
+  "then": {
+    "description": "답변 가능이면 부족한 정보가 없어야 한다.",
+    "properties": { "missing_info": { "maxItems": 0 } }
+  },
+  "else": {
+    "description": "답변 불가이면 부족한 정보를 최소 한 개 적어야 한다.",
+    "properties": { "missing_info": { "minItems": 1 } }
+  }
+}

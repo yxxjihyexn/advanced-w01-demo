@@ -1,0 +1,195 @@
+<title>발표 보조 자료</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+  /* 레이아웃: 제목 → (1) 태스크별 결과 도표 → (2) 틀린 사례 한 건을 앞뒤로 → (3) 한 건의 처음부터 끝까지 흐름. 숫자·JSON은 실제 실행값. */
+  :root {
+    --bg: #f6f7f5; --surface: #ffffff; --fg: #1d2421; --muted: #5d6a64; --line: #dde2de; --accent: #1f6f5c;
+    --good-bg: #dff1e8; --good-fg: #14543f; --bad-bg: #f8e0dc; --bad-fg: #7a2418; --code-bg: #eef1ef; --code-fg: #26302b;
+    --font: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", "Consolas", "D2Coding", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141916; --surface: #1c231f; --fg: #e8ede9; --muted: #9aa8a0; --line: #2f3a34; --accent: #6fcfb2;
+      --good-bg: #1b3d30; --good-fg: #9be3c6; --bad-bg: #482621; --bad-fg: #f3b3a8; --code-bg: #121714; --code-fg: #cfe0d6;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141916; --surface: #1c231f; --fg: #e8ede9; --muted: #9aa8a0; --line: #2f3a34; --accent: #6fcfb2;
+    --good-bg: #1b3d30; --good-fg: #9be3c6; --bad-bg: #482621; --bad-fg: #f3b3a8; --code-bg: #121714; --code-fg: #cfe0d6;
+    color-scheme: dark;
+  }
+  body {
+    background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.55;
+    padding-block: 28px 44px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .page { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 34px; }
+  h1 { font-size: 26px; line-height: 1.25; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+  h2 { font-size: 19px; margin: 0 0 4px; text-wrap: balance; }
+  .sub { margin: 0; color: var(--muted); font-size: 14px; }
+  .sub b { color: var(--fg); font-weight: 500; }
+  section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; font-variant-numeric: tabular-nums; }
+  th { text-align: left; font-weight: 500; color: var(--muted); font-size: 12.5px; letter-spacing: 0.04em; padding: 11px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.task { font-weight: 700; white-space: nowrap; }
+  td.task small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; }
+  .up { color: var(--good-fg); font-weight: 700; }
+  .flat { color: var(--muted); }
+  tr.group td { background: color-mix(in srgb, var(--accent) 7%, var(--surface)); font-size: 12.5px; color: var(--muted); padding: 7px 14px; letter-spacing: 0.03em; }
+  .note { margin: 0; font-size: 13px; color: var(--muted); }
+  .note b { color: var(--fg); font-weight: 500; }
+
+  .case { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .box h3 { margin: 0; font-size: 12.5px; font-weight: 500; color: var(--muted); letter-spacing: 0.05em; }
+  .box p { margin: 0; }
+  .box.before { border-left: 4px solid var(--bad-fg); }
+  .box.after { border-left: 4px solid var(--good-fg); }
+  .box.fix { border-left: 4px solid var(--accent); }
+  .quote { font-size: 17px; font-weight: 500; }
+  .tag { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+  .tag.bad { background: var(--bad-bg); color: var(--bad-fg); }
+  .tag.good { background: var(--good-bg); color: var(--good-fg); }
+  .small { font-size: 13px; color: var(--muted); }
+
+  .flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: step; }
+  .step { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 13px 15px; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .step h3 { margin: 0; font-size: 15px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .kind { font-size: 12px; font-weight: 500; color: var(--muted); }
+  .kind.ai { color: var(--accent); }
+  .step .why { margin: 0; font-size: 12.5px; color: var(--muted); }
+  pre { margin: 0; background: var(--code-bg); color: var(--code-fg); font-family: var(--mono); font-size: 12.5px; line-height: 1.5; padding: 10px 12px; border-radius: 7px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+  .result { font-size: 22px; font-weight: 700; color: var(--good-fg); }
+  .meta { font-size: 12.5px; color: var(--muted); }
+
+  @media (max-width: 860px) { .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .case, .flow { grid-template-columns: minmax(0, 1fr); } h1 { font-size: 22px; } }
+</style>
+
+<div class="page">
+  <header>
+    <h1>발표 보조 자료</h1>
+    <p class="sub"><b>헤드리스(claude -p) 방식으로 측정</b> · 모델 claude-haiku-5-5 · dev 180건 · 기준 B0-v3, 개선 후 B1-v3(실험 ① 적용) · 카드·정답은 결과를 보고 바꾸지 않음</p>
+  </header>
+
+  <section>
+    <div>
+      <h2>1. 태스크별 결과</h2>
+      <p class="sub">같은 dev 180건으로 네 가지 일을 각각 쟀다. 실험 ①은 파이프라인 규칙 수정이라 종단에만 영향이 있다.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>태스크</th><th>평가 건수</th><th>지표</th><th>기준 B0-v3</th><th>개선 후 B1-v3</th><th>변화</th></tr>
+        </thead>
+        <tbody>
+          <tr class="group"><td colspan="6">한 단계만 따로 잰 결과 (정답을 입력으로 넣음) · ①이 건드리지 않는 단계</td></tr>
+          <tr><td class="task">분류<small>카테고리 판단</small></td><td>180건</td><td>카테고리 정확도</td><td>97.2% (175/180)</td><td>97.2% (175/180)</td><td class="flat">같음</td></tr>
+          <tr><td class="task">추출<small>주문번호·상품·문제</small></td><td>180건</td><td>전부 맞음</td><td>97.2% (175/180)</td><td>97.2% (175/180)</td><td class="flat">같음</td></tr>
+          <tr><td class="task">스코어링<small>우선순위 상/중/하</small></td><td>153건<small>정답이 정상인 카드</small></td><td>정확 일치 (모델 원값)</td><td>98.0% (150/153)</td><td>98.0% (150/153)</td><td class="flat">같음</td></tr>
+          <tr class="group"><td colspan="6">전체를 이어서 돌린 결과 (종단, 파이프라인) · ① 적용</td></tr>
+          <tr><td class="task">종단<small>입력 → 최종 출력</small></td><td>180건</td><td>최종 상태 일치</td><td>97.8% (176/180)</td><td>100% (180/180)</td><td class="up">+2.2%p</td></tr>
+          <tr><td class="task">종단</td><td>정상 153건</td><td>잘못 막은 건</td><td>4건</td><td>0건</td><td class="up">−4건</td></tr>
+          <tr><td class="task">종단</td><td>정보 부족 27건</td><td>놓친 건</td><td>0건</td><td>0건</td><td class="flat">같음</td></tr>
+          <tr><td class="task">종단</td><td>149~153건<small>끝까지 간 카드</small></td><td>우선순위(최종) 정확</td><td>96.6% (144/149)</td><td>97.4% (149/153)</td><td class="up">+0.8%p</td></tr>
+          <tr><td class="task">종단</td><td>180건</td><td>전부 맞음</td><td>92.2% (166/180)</td><td>96.7% (174/180)</td><td class="up">+4.5%p</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>해석 주의:</b> 종단 전부 맞음의 +4.5%p 중 규칙의 직접 효과는 카드 4건(E059, E061, E206, E264)이고, 나머지 4건은 모델 흔들림이 우연히 맞게 나온 것이다. <b>최종 구성으로 다시 돌린 확인 실행</b>(같은 설정)은 최종 상태 179/180(99.4%), 잘못 막은 건 1건, 우선순위 147/152(96.7%), 전부 맞음 171/180(95.0%)였다. 지시문·few-shot·스키마는 그대로이고 차이는 모델 호출의 흔들림이다(두 실행 평균 전부 맞음 95.8%).</p>
+  </section>
+
+  <section>
+    <div>
+      <h2>2. 틀린 사례 한 건: E059 (절차 문의)</h2>
+      <p class="sub">모델이 틀린 것이 아니라 파이프라인 규칙이 가이드와 어긋나 있던 사례다.</p>
+    </div>
+    <div class="case">
+      <div class="box">
+        <h3>원문 (dev 카드 E059)</h3>
+        <p class="quote">"교환하고 싶은데 어떤 절차로 진행되는지 알려주세요."</p>
+        <p class="small">정답: 환불·교환 / 정상 처리 / 주문번호 없음 / 우선순위 하<br>가이드: 일반 절차 문의는 주문번호가 없어도 답변 가능</p>
+      </div>
+      <div class="box before">
+        <h3>수정 전 (B0-v3)</h3>
+        <p><span class="tag bad">틀림</span></p>
+        <p>분류는 <b>환불·교환 / 답변 가능</b>으로 맞게 냈지만, 추출 단계에서 <b>"환불·교환 문의인데 주문번호가 없음"</b>으로 멈췄다. 결과는 정보 부족(주문번호), 우선순위 없음.</p>
+      </div>
+      <div class="box">
+        <h3>원인</h3>
+        <p>"배송·품질·환불·교환 문의는 주문번호가 있어야 한다"는 파이프라인 규칙이 <b>절차를 묻는 문의까지</b> 막았다. 가이드는 이런 문의를 정상 처리로 정하므로 코드와 가이드의 불일치였다.</p>
+        <p class="small">같은 원인으로 E061, E206, E264도 막혔다.</p>
+      </div>
+      <div class="box fix">
+        <h3>수정 (실험 ①)</h3>
+        <p>분류가 <b>답변 가능</b>이라 했고, 주문번호가 없고, 글에 <b>주문번호를 말하려던 흔적</b>(ORD 표기, '주문번호', '주문 1234')도 없으면 정상 처리한다. 흔적이 있는데 읽을 수 없는 번호(예: ORD-1O91)는 예전처럼 멈춘다.</p>
+      </div>
+    </div>
+    <div class="box after">
+      <h3>수정 후 결과 (B1-v3, 최종 확인 실행에서도 같음)</h3>
+      <p><span class="tag good">맞음</span> &nbsp; 정상 처리 → 우선순위 <b>하</b> (정답과 일치)</p>
+      <p class="small">모델의 근거: "교환 요청이 아니라 교환 절차를 묻는 문의이고, 주문번호가 없어 주문 정보 조회도 하지 않았다. 안전 위험, 분실, 하자, 지연, 반복 문의, 신고 예고가 없으므로 상이나 중 기준에 해당하지 않고 일반 절차 문의로 우선순위를 하로 판단한다."</p>
+      <p class="small">안전 확인: 정답이 정보 부족인 dev 27건은 규칙 수정 후에도 3회 모두 놓친 건 0건이었다.</p>
+    </div>
+  </section>
+
+  <section>
+    <div>
+      <h2>3. 한 건의 흐름: 입력에서 출력까지 (카드 E012)</h2>
+      <p class="sub">실제 dev 카드를 최종 구성으로 돌린 실제 출력이다. AI 호출 3번(분류·추출·점수), 합계 약 9초.</p>
+    </div>
+    <div class="flow">
+      <div class="step">
+        <h3>① 입력 <span class="kind">고객 문의</span></h3>
+        <pre>ORD-1034 블루투스 키보드 예정일이 지났는데 아직 배송중이에요. 언제 오는지 확인 부탁드려요.</pre>
+        <p class="why">정답: 배송 / 정상 / ORD-1034 / 우선순위 상</p>
+      </div>
+      <div class="step">
+        <h3>② 분류 <span class="kind ai">AI 호출 1 · 2.7초</span></h3>
+        <pre>{"category": "배송",
+ "answerable": true,
+ "missing_info": [],
+ "safety_risk": false}</pre>
+        <p class="why">문의 종류와 답변 가능 여부, 안전 위험 여부를 판단한다.</p>
+      </div>
+      <div class="step">
+        <h3>③ 추출 <span class="kind ai">AI 호출 2 · 2.5초</span></h3>
+        <pre>{"order_id": "ORD-1034",
+ "product": "블루투스 키보드",
+ "issue_summary": "예정일이 지났는데도 배송중 상태이며 도착 일정 확인 요청"}</pre>
+        <p class="why">원문에 적힌 주문번호·상품·문제만 뽑는다.</p>
+      </div>
+      <div class="step">
+        <h3>④ 주문 조회 <span class="kind">코드 · AI 호출 없음</span></h3>
+        <pre>FOUND  ORD-1034
+상품 블루투스 키보드 · 상태 배송중
+결제 59,000원
+예정일 2026-11-21 · 지연 3일
+(기준일 2026-11-24)</pre>
+        <p class="why">지연 일수는 AI가 아니라 코드가 계산한다.</p>
+      </div>
+      <div class="step">
+        <h3>⑤ 점수 <span class="kind ai">AI 호출 3 · 3.8초</span></h3>
+        <pre>입력: 분류 결과 + 추출 결과 + 주문 정보 + 원문
+
+{"reasoning": "주문 금액이 59,000원으로 5만원 이상이고, 예정일 2026-11-21보다 3일 늦은 배송 지연이므로 상 기준(5만원 이상 주문의 3일 이상 지연)에 해당한다. 예정일보다 5일 이상 지연은 아니지만 고객이 도착 일정 확인을 요청하고 있어 상 등급 안에서 중간 이상으로 급하게 본다. 따라서 점수는 4점으로 정한다.",
+ "score": 4,
+ "priority_label": "상"}</pre>
+        <p class="why">근거를 먼저 쓰고 점수와 등급을 정한다.</p>
+      </div>
+      <div class="step">
+        <h3>⑥ 출력 <span class="kind">우선순위 큐에 들어감</span></h3>
+        <p class="result">상 (4점)</p>
+        <p class="meta">상태 정상 · 정답(상)과 일치 · 안전 위험 보정 없음</p>
+        <p class="meta">근거에 쓰인 기준: 5만원, 지연, 예정일</p>
+      </div>
+    </div>
+  </section>
+</div>

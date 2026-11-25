@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "score_result",
+  "description": "확인 우선순위. reasoning(근거)을 맨 앞에 두어, 근거를 쓴 뒤에 점수를 정하게 한다.",
+  "type": "object",
+  "properties": {
+    "reasoning": {
+      "type": "string",
+      "minLength": 1
+    },
+    "score": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "priority_label": {
+      "type": "string",
+      "enum": ["상", "중", "하"]
+    }
+  },
+  "required": ["reasoning", "score", "priority_label"],
+  "additionalProperties": false
+}

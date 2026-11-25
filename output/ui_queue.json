@@ -1,0 +1,3682 @@
+{
+  "run_id": "c316c9fc",
+  "run_time": "2026-11-25 17:45:00",
+  "limit": null,
+  "counts": {
+    "total": 41,
+    "ok": 32,
+    "insufficient_info": 9,
+    "error": 0
+  },
+  "ranking": [
+    {
+      "rank": 1,
+      "inquiry_id": "Q001",
+      "category": "배송",
+      "order_id": "ORD-1001",
+      "score": 5,
+      "priority_label": "상",
+      "summary": "도착 예정일 14일이 지났는데 열흘째 배송 소식이 없음",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 2,
+      "inquiry_id": "Q002",
+      "category": "배송",
+      "order_id": "ORD-1002",
+      "score": 5,
+      "priority_label": "상",
+      "summary": "배송 상태가 계속 배송중으로 표시되어 분실 우려가 있음",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 3,
+      "inquiry_id": "Q005",
+      "category": "품질",
+      "order_id": "ORD-1005",
+      "score": 5,
+      "priority_label": "상",
+      "summary": "충전 중 과열과 타는 냄새 (안전 위험)",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 4,
+      "inquiry_id": "Q019",
+      "category": "배송",
+      "order_id": "ORD-1029",
+      "score": 5,
+      "priority_label": "상",
+      "summary": "배송이 계속 지연되어 주말 사용 전 오늘 중 도착을 요청함",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 5,
+      "inquiry_id": "Q023",
+      "category": "품질",
+      "order_id": "ORD-1003",
+      "score": 5,
+      "priority_label": "상",
+      "summary": "이미 사용한 흔적이 있는 중고 제품을 받아 환불 요구 및 소비자원 신고 예고",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 6,
+      "inquiry_id": "Q024",
+      "category": "배송",
+      "order_id": "ORD-1023",
+      "score": 5,
+      "priority_label": "상",
+      "summary": "배송 지연과 답변 없음 (반복 문의와 분쟁 신청 예고)",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 7,
+      "inquiry_id": "W001",
+      "category": "배송",
+      "order_id": "ORD-1001",
+      "score": 5,
+      "priority_label": "상",
+      "summary": "주문한 상품이 아직 도착하지 않음",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 8,
+      "inquiry_id": "Q004",
+      "category": "품질",
+      "order_id": "ORD-1010",
+      "score": 4,
+      "priority_label": "상",
+      "summary": "화면 깜빡임 불량으로 환불 요청",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 9,
+      "inquiry_id": "Q017",
+      "category": "품질",
+      "order_id": "ORD-1019",
+      "score": 4,
+      "priority_label": "상",
+      "summary": "방향키 무반응으로 교환 또는 AS 요청",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 10,
+      "inquiry_id": "Q018",
+      "category": "환불·교환",
+      "order_id": "ORD-1020",
+      "score": 4,
+      "priority_label": "상",
+      "summary": "폰 케이스를 끼우면 충전이 안 되어 교환 요청, 왕복 배송비 부담 문의",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 11,
+      "inquiry_id": "Q022",
+      "category": "배송",
+      "order_id": "ORD-1014",
+      "score": 4,
+      "priority_label": "상",
+      "summary": "주문한 이어폰 2개 중 1개만 배송됨",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 12,
+      "inquiry_id": "Q027",
+      "category": "품질",
+      "order_id": "ORD-1011",
+      "score": 4,
+      "priority_label": "상",
+      "summary": "스피커 한쪽에서만 소리가 나오는 문제, 블루투스 재연결해도 동일",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 13,
+      "inquiry_id": "Q031",
+      "category": "품질",
+      "order_id": "ORD-1018",
+      "score": 4,
+      "priority_label": "상",
+      "summary": "화면 스크래치 불량으로 교환 요청",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 14,
+      "inquiry_id": "Q008",
+      "category": "환불·교환",
+      "order_id": "ORD-1004",
+      "score": 3,
+      "priority_label": "중",
+      "summary": "블랙을 주문했으나 화이트가 배송되어 교환 문의",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 15,
+      "inquiry_id": "Q009",
+      "category": "환불·교환",
+      "order_id": "ORD-1016",
+      "score": 3,
+      "priority_label": "중",
+      "summary": "반품 접수 후 일주일째 환불 미처리",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 16,
+      "inquiry_id": "Q010",
+      "category": "환불·교환",
+      "order_id": "ORD-1017",
+      "score": 3,
+      "priority_label": "중",
+      "summary": "주문 취소 후 결제 취소 문자 미수신, 카드 결제 취소 여부 확인 요청",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 17,
+      "inquiry_id": "Q014",
+      "category": "배송",
+      "order_id": "ORD-1015",
+      "score": 3,
+      "priority_label": "중",
+      "summary": "배송지 변경 요청 (출고 전 여부 문의)",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 18,
+      "inquiry_id": "Q025",
+      "category": "품질",
+      "order_id": "ORD-1021",
+      "score": 3,
+      "priority_label": "중",
+      "summary": "케이블 접촉 불량으로 충전이 끊김, 교환 요청",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 19,
+      "inquiry_id": "Q032",
+      "category": "환불·교환",
+      "order_id": "ORD-1025",
+      "score": 3,
+      "priority_label": "중",
+      "summary": "배송준비 상태의 주문 취소 가능 여부 문의",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 20,
+      "inquiry_id": "Q003",
+      "category": "품질",
+      "order_id": "ORD-1006",
+      "score": 2,
+      "priority_label": "중",
+      "summary": "커넥터 부분이 헐겁게 흔들려 교환 요청",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 21,
+      "inquiry_id": "Q028",
+      "category": "환불·교환",
+      "order_id": "ORD-1026",
+      "score": 2,
+      "priority_label": "중",
+      "summary": "단순 변심으로 환불 요청, 기한 초과 여부 문의",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 22,
+      "inquiry_id": "Q035",
+      "category": "상품설명",
+      "order_id": "-",
+      "score": 2,
+      "priority_label": "중",
+      "summary": "상세페이지 방수 표기와 달리 물에 살짝 닿아 고장남",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 23,
+      "inquiry_id": "Q006",
+      "category": "상품설명",
+      "order_id": "-",
+      "score": 1,
+      "priority_label": "하",
+      "summary": "방수 기능 여부와 욕실 사용 가능성 문의",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 24,
+      "inquiry_id": "Q007",
+      "category": "상품설명",
+      "order_id": "-",
+      "score": 1,
+      "priority_label": "하",
+      "summary": "아이폰 연결 지원 여부 문의",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 25,
+      "inquiry_id": "Q015",
+      "category": "배송",
+      "order_id": "ORD-1024",
+      "score": 1,
+      "priority_label": "하",
+      "summary": "배송 포장 박스가 많이 찌그러져 도착함",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 26,
+      "inquiry_id": "Q016",
+      "category": "상품설명",
+      "order_id": "-",
+      "score": 1,
+      "priority_label": "하",
+      "summary": "안드로이드 건강 앱 연동 여부 문의",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 27,
+      "inquiry_id": "Q020",
+      "category": "상품설명",
+      "order_id": "ORD-1011",
+      "score": 1,
+      "priority_label": "하",
+      "summary": "상세페이지의 IPX7 방수 표기와 설명서의 생활방수 표기 불일치 문의",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 28,
+      "inquiry_id": "Q021",
+      "category": "기타",
+      "order_id": "-",
+      "score": 1,
+      "priority_label": "하",
+      "summary": "고객센터 전화 연결 불가와 상담 운영 시간 문의",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 29,
+      "inquiry_id": "Q026",
+      "category": "상품설명",
+      "order_id": "-",
+      "score": 1,
+      "priority_label": "하",
+      "summary": "용량(mAh)과 기내 반입 가능 여부 문의",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 30,
+      "inquiry_id": "Q030",
+      "category": "배송",
+      "order_id": "ORD-1007",
+      "score": 1,
+      "priority_label": "하",
+      "summary": "출고 완료 후 도착 시기 문의",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 31,
+      "inquiry_id": "Q038",
+      "category": "기타",
+      "order_id": "-",
+      "score": 1,
+      "priority_label": "하",
+      "summary": "만족 후기",
+      "missing_info": [],
+      "safety_risk": false
+    },
+    {
+      "rank": 32,
+      "inquiry_id": "Q039",
+      "category": "상품설명",
+      "order_id": "-",
+      "score": 1,
+      "priority_label": "하",
+      "summary": "상품 설명의 길이(1m)와 실제 길이가 다름",
+      "missing_info": [],
+      "safety_risk": false
+    }
+  ],
+  "insufficient": [
+    {
+      "inquiry_id": "Q011",
+      "stopped_at": "분류",
+      "reason": "답변 불가 (정보 부족)",
+      "missing_info": [
+        "주문번호"
+      ]
+    },
+    {
+      "inquiry_id": "Q012",
+      "stopped_at": "분류",
+      "reason": "답변 불가 (정보 부족)",
+      "missing_info": [
+        "주문번호"
+      ]
+    },
+    {
+      "inquiry_id": "Q013",
+      "stopped_at": "주문 조회",
+      "reason": "주문번호 ORD-9921가 주문 목록에 없음",
+      "missing_info": [
+        "확인 가능한 주문번호"
+      ]
+    },
+    {
+      "inquiry_id": "Q029",
+      "stopped_at": "분류",
+      "reason": "답변 불가 (정보 부족)",
+      "missing_info": [
+        "문제 내용",
+        "주문번호"
+      ]
+    },
+    {
+      "inquiry_id": "Q033",
+      "stopped_at": "추출",
+      "reason": "문제 내용을 알 수 없음",
+      "missing_info": [
+        "문제 내용"
+      ]
+    },
+    {
+      "inquiry_id": "Q034",
+      "stopped_at": "추출",
+      "reason": "품질 문의인데 주문번호가 없음",
+      "missing_info": [
+        "주문번호"
+      ]
+    },
+    {
+      "inquiry_id": "Q036",
+      "stopped_at": "추출",
+      "reason": "배송 문의인데 주문번호가 없음",
+      "missing_info": [
+        "주문번호"
+      ]
+    },
+    {
+      "inquiry_id": "Q037",
+      "stopped_at": "추출",
+      "reason": "품질 문의인데 주문번호가 없음",
+      "missing_info": [
+        "주문번호"
+      ]
+    },
+    {
+      "inquiry_id": "Q040",
+      "stopped_at": "추출",
+      "reason": "문제 내용을 알 수 없음",
+      "missing_info": [
+        "문제 내용"
+      ]
+    }
+  ],
+  "errors": [],
+  "records": [
+    {
+      "inquiry_id": "Q001",
+      "inquiry_text": "주문번호 ORD-1001 무선 이어폰이 아직도 안 왔어요. 도착 예정일이 14일이었는데 열흘째 소식이 없네요. 어떻게 된 건가요?",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 121,
+          "output_tokens": 25,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 2.1107025999808684,
+          "result": {
+            "category": "배송",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 142,
+          "output_tokens": 68,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.3929140999680385,
+          "result": {
+            "order_id": "ORD-1001",
+            "product": "무선 이어폰",
+            "issue_summary": "도착 예정일 14일이 지났는데 열흘째 배송 소식이 없음"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": true,
+          "seconds": 0.0003315999638289213,
+          "result": "FOUND"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 301,
+          "output_tokens": 153,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 1.8804853999754414,
+          "result": {
+            "reasoning": "예정일보다 10일 지연되었고 주문 금액이 89,000원으로 5만원 이상이므로 상 기준에 해당한다. 예정일보다 5일 이상 지연된 건이라 금액과 상관없이 상으로 판단하며, 지연 일수가 크고 금액도 높아 상 범위 안에서 높은 점수를 준다.",
+            "score": 5,
+            "priority_label": "상"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "예정일보다 10일 지연되었고 주문 금액이 89,000원으로 5만원 이상이므로 상 기준에 해당한다. 예정일보다 5일 이상 지연된 건이라 금액과 상관없이 상으로 판단하며, 지연 일수가 크고 금액도 높아 상 범위 안에서 높은 점수를 준다.",
+        "score": 5,
+        "priority_label": "상",
+        "guide_hits": [
+          "5만원",
+          "지연",
+          "예정일"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 564,
+        "output_tokens": 246,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 5.384102099924348
+      }
+    },
+    {
+      "inquiry_id": "Q002",
+      "inquiry_text": "ORD-1002 스마트워치 배송 상태가 계속 배송중으로만 떠요. 25만원짜리인데 분실된 거 아닌가요? 빨리 확인 부탁드립니다.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 120,
+          "output_tokens": 25,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 0.9898633999982849,
+          "result": {
+            "category": "배송",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 141,
+          "output_tokens": 66,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 0.7212508999509737,
+          "result": {
+            "order_id": "ORD-1002",
+            "product": "스마트워치",
+            "issue_summary": "배송 상태가 계속 배송중으로 표시되어 분실 우려가 있음"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": true,
+          "seconds": 0.0011912999907508492,
+          "result": "FOUND"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 296,
+          "output_tokens": 171,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 2.06018920004135,
+          "result": {
+            "reasoning": "주문 금액이 249,000원으로 5만원 이상이고 예정일 2026-11-16보다 8일 지연되어 분실 우려가 제기되었으므로 상 기준에 해당한다. 예정일보다 5일 이상 지연된 점과 고액 주문의 분실 가능성이 함께 있어 가장 급하게 확인해야 하므로 점수는 높은 5점으로 판단한다.",
+            "score": 5,
+            "priority_label": "상"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "주문 금액이 249,000원으로 5만원 이상이고 예정일 2026-11-16보다 8일 지연되어 분실 우려가 제기되었으므로 상 기준에 해당한다. 예정일보다 5일 이상 지연된 점과 고액 주문의 분실 가능성이 함께 있어 가장 급하게 확인해야 하므로 점수는 높은 5점으로 판단한다.",
+        "score": 5,
+        "priority_label": "상",
+        "guide_hits": [
+          "5만원",
+          "고액",
+          "지연",
+          "예정일"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 557,
+        "output_tokens": 262,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 3.7713034999906085
+      }
+    },
+    {
+      "inquiry_id": "Q003",
+      "inquiry_text": "ORD-1006 USB-C 케이블을 받았는데 커넥터 부분이 헐겁게 흔들려요. 교환하고 싶습니다.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 103,
+          "output_tokens": 25,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 1.4089081000420265,
+          "result": {
+            "category": "품질",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 124,
+          "output_tokens": 64,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 0.76699589996133,
+          "result": {
+            "order_id": "ORD-1006",
+            "product": "USB-C 케이블",
+            "issue_summary": "커넥터 부분이 헐겁게 흔들려 교환 요청"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": true,
+          "seconds": 0.0012075999984517694,
+          "result": "FOUND"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 281,
+          "output_tokens": 145,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 1.9914004000020213,
+          "result": {
+            "reasoning": "5만원 미만 제품의 하자로 교환을 요청한 건이며, 결제 금액은 24,000원이고 배송 지연은 0일이라 상 기준에 해당하지 않는다. 따라서 중 등급에 속하며, 하자 교환이지만 금액이 낮으므로 중의 낮은 점수를 준다.",
+            "score": 2,
+            "priority_label": "중"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "5만원 미만 제품의 하자로 교환을 요청한 건이며, 결제 금액은 24,000원이고 배송 지연은 0일이라 상 기준에 해당하지 않는다. 따라서 중 등급에 속하며, 하자 교환이지만 금액이 낮으므로 중의 낮은 점수를 준다.",
+        "score": 2,
+        "priority_label": "중",
+        "guide_hits": [
+          "5만원",
+          "지연",
+          "교환"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 508,
+        "output_tokens": 234,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 4.167304400005378
+      }
+    },
+    {
+      "inquiry_id": "Q004",
+      "inquiry_text": "ORD-1010 스마트워치를 받자마자 켜봤는데 화면이 계속 깜빡거려요. 불량 같아요. 환불해 주세요.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 106,
+          "output_tokens": 25,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 1.6393384999828413,
+          "result": {
+            "category": "품질",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 127,
+          "output_tokens": 55,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 0.75716730003478,
+          "result": {
+            "order_id": "ORD-1010",
+            "product": "스마트워치",
+            "issue_summary": "화면 깜빡임 불량으로 환불 요청"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": true,
+          "seconds": 0.0006716999923810363,
+          "result": "FOUND"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 272,
+          "output_tokens": 375,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 2.7001028999802656,
+          "result": {
+            "reasoning": "주문 금액이 249,000원으로 5만원 이상이고 화면 깜빡임이라는 하자로 환불을 요청하고 있어 상 등급 기준에 해당한다. 지연은 0일이라 지연 기준은 해당하지 않으며, 화재나 연기 같은 안전 위험도 없다. 상 등급 안에서 안전 위험이 없고 환불 요청 중심이므로 최고 점수보다 한 단계 낮은 4점으로 판단한다.",
+            "score": 4,
+            "priority_label": "상"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "주문 금액이 249,000원으로 5만원 이상이고 화면 깜빡임이라는 하자로 환불을 요청하고 있어 상 등급 기준에 해당한다. 지연은 0일이라 지연 기준은 해당하지 않으며, 화재나 연기 같은 안전 위험도 없다. 상 등급 안에서 안전 위험이 없고 환불 요청 중심이므로 최고 점수보다 한 단계 낮은 4점으로 판단한다.",
+        "score": 4,
+        "priority_label": "상",
+        "guide_hits": [
+          "5만원",
+          "지연",
+          "안전",
+          "환불"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 505,
+        "output_tokens": 455,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 5.096608699997887
+      }
+    },
+    {
+      "inquiry_id": "Q005",
+      "inquiry_text": "ORD-1005 무선 충전기에 폰을 올려놨더니 충전기가 엄청 뜨거워지고 타는 냄새가 나요. 불이 날까 봐 바로 뽑았어요.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 122,
+          "output_tokens": 25,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 1.8289650999940932,
+          "result": {
+            "category": "품질",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 143,
+          "output_tokens": 60,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.285097300016787,
+          "result": {
+            "order_id": "ORD-1005",
+            "product": "무선 충전기",
+            "issue_summary": "충전 중 과열과 타는 냄새 (안전 위험)"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": true,
+          "seconds": 0.001151899981778115,
+          "result": "FOUND"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 294,
+          "output_tokens": 146,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 1.5482066000113264,
+          "result": {
+            "reasoning": "문의 내용이 충전 중 과열과 타는 냄새로 화재 위험인 안전 위험에 해당하므로 금액이나 지연 일수와 상관없이 상 등급으로 판단한다. 주문 금액은 35,000원이고 배송 지연은 0일이지만 안전 위험 기준이 우선 적용된다.",
+            "score": 5,
+            "priority_label": "상"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "문의 내용이 충전 중 과열과 타는 냄새로 화재 위험인 안전 위험에 해당하므로 금액이나 지연 일수와 상관없이 상 등급으로 판단한다. 주문 금액은 35,000원이고 배송 지연은 0일이지만 안전 위험 기준이 우선 적용된다.",
+        "score": 5,
+        "priority_label": "상",
+        "guide_hits": [
+          "지연",
+          "안전"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 559,
+        "output_tokens": 231,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 4.6622690000222065
+      }
+    },
+    {
+      "inquiry_id": "Q006",
+      "inquiry_text": "블루투스 스피커 방수 되나요? 욕실에서 써도 되는지 궁금해요.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 84,
+          "output_tokens": 27,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 1.1325890000443906,
+          "result": {
+            "category": "상품설명",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 105,
+          "output_tokens": 56,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.2650350999902003,
+          "result": {
+            "order_id": null,
+            "product": "블루투스 스피커",
+            "issue_summary": "방수 기능 여부와 욕실 사용 가능성 문의"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": false,
+          "note": "주문번호 없음 → 조회 안 함"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 213,
+          "output_tokens": 161,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 1.389174899959471,
+          "result": {
+            "reasoning": "단순 상품 정보 문의이며 방수 기능과 욕실 사용 가능 여부를 묻는 내용이라 안전 위험이나 지연, 하자, 환불 요청이 없어 하 기준에 해당한다. 주문 번호가 없고 주문 정보를 조회하지 않았으므로 금액과 지연 일수는 근거로 쓸 수 없다.",
+            "score": 1,
+            "priority_label": "하"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "단순 상품 정보 문의이며 방수 기능과 욕실 사용 가능 여부를 묻는 내용이라 안전 위험이나 지연, 하자, 환불 요청이 없어 하 기준에 해당한다. 주문 번호가 없고 주문 정보를 조회하지 않았으므로 금액과 지연 일수는 근거로 쓸 수 없다.",
+        "score": 1,
+        "priority_label": "하",
+        "guide_hits": [
+          "지연",
+          "안전",
+          "환불",
+          "단순"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 402,
+        "output_tokens": 244,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 3.786798999994062
+      }
+    },
+    {
+      "inquiry_id": "Q007",
+      "inquiry_text": "무선 이어폰이 아이폰이랑도 연결되나요? 안드로이드만 지원하는 건 아닌지 궁금합니다.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 99,
+          "output_tokens": 27,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 1.1935230999952182,
+          "result": {
+            "category": "상품설명",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 120,
+          "output_tokens": 48,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.1600579000078142,
+          "result": {
+            "order_id": null,
+            "product": "무선 이어폰",
+            "issue_summary": "아이폰 연결 지원 여부 문의"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": false,
+          "note": "주문번호 없음 → 조회 안 함"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 220,
+          "output_tokens": 124,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 1.8004215999972075,
+          "result": {
+            "reasoning": "상품 호환성에 대한 단순 상품 정보 문의이며 주문 번호가 없고 지연, 하자, 안전 위험, 반복 문의, 신고 예고 등 상 기준에 해당하는 내용이 없어 우선순위를 하로 판단한다.",
+            "score": 1,
+            "priority_label": "하"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "상품 호환성에 대한 단순 상품 정보 문의이며 주문 번호가 없고 지연, 하자, 안전 위험, 반복 문의, 신고 예고 등 상 기준에 해당하는 내용이 없어 우선순위를 하로 판단한다.",
+        "score": 1,
+        "priority_label": "하",
+        "guide_hits": [
+          "지연",
+          "안전",
+          "신고",
+          "반복",
+          "단순"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 439,
+        "output_tokens": 199,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 4.15400260000024
+      }
+    },
+    {
+      "inquiry_id": "Q008",
+      "inquiry_text": "ORD-1004 블루투스 스피커를 주문했는데 색상이 달라요. 블랙으로 시켰는데 화이트가 왔어요. 교환 가능한가요?",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 112,
+          "output_tokens": 28,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 1.035738600010518,
+          "result": {
+            "category": "환불·교환",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 133,
+          "output_tokens": 65,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.065619200002402,
+          "result": {
+            "order_id": "ORD-1004",
+            "product": "블루투스 스피커",
+            "issue_summary": "블랙을 주문했으나 화이트가 배송되어 교환 문의"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": true,
+          "seconds": 0.00041829998372122645,
+          "result": "FOUND"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 294,
+          "output_tokens": 560,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 4.049950400018133,
+          "result": {
+            "reasoning": "주문한 블랙 대신 화이트가 배송된 오배송으로 교환을 요청하는 건이며, 배송 지연은 0일이고 주문 금액은 79,000원이다. 오배송은 상 기준의 하자, 분실, 누락, 지연에 해당하지 않으므로 중 등급으로 본다. 주문 금액이 5만원 이상이라 같은 중 등급 안에서는 덜 급하지 않다고 보고 점수를 3으로 준다.",
+            "score": 3,
+            "priority_label": "중"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "주문한 블랙 대신 화이트가 배송된 오배송으로 교환을 요청하는 건이며, 배송 지연은 0일이고 주문 금액은 79,000원이다. 오배송은 상 기준의 하자, 분실, 누락, 지연에 해당하지 않으므로 중 등급으로 본다. 주문 금액이 5만원 이상이라 같은 중 등급 안에서는 덜 급하지 않다고 보고 점수를 3으로 준다.",
+        "score": 3,
+        "priority_label": "중",
+        "guide_hits": [
+          "5만원",
+          "지연",
+          "교환"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 539,
+        "output_tokens": 653,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 6.151308200031053
+      }
+    },
+    {
+      "inquiry_id": "Q009",
+      "inquiry_text": "ORD-1016 스마트 체중계 반품 접수했는데 일주일째 환불이 안 들어와요. 언제 되나요?",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 96,
+          "output_tokens": 28,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 1.7296643000445329,
+          "result": {
+            "category": "환불·교환",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 117,
+          "output_tokens": 57,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.325934899970889,
+          "result": {
+            "order_id": "ORD-1016",
+            "product": "스마트 체중계",
+            "issue_summary": "반품 접수 후 일주일째 환불 미처리"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": true,
+          "seconds": 0.0006059999577701092,
+          "result": "FOUND"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 269,
+          "output_tokens": 423,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 2.7776208999566734,
+          "result": {
+            "reasoning": "반품 접수 후 일주일째 환불이 처리되지 않은 건으로, 환불 처리 지연에 해당하며 주문 금액은 78,000원이고 배송 지연은 0일이다. 상 기준의 하자, 분실, 누락, 배송 지연에는 해당하지 않으므로 중으로 판단하며, 고액 주문이고 일주일이 지났다는 점을 고려해 중 범위의 높은 점수를 준다.",
+            "score": 3,
+            "priority_label": "중"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "반품 접수 후 일주일째 환불이 처리되지 않은 건으로, 환불 처리 지연에 해당하며 주문 금액은 78,000원이고 배송 지연은 0일이다. 상 기준의 하자, 분실, 누락, 배송 지연에는 해당하지 않으므로 중으로 판단하며, 고액 주문이고 일주일이 지났다는 점을 고려해 중 범위의 높은 점수를 준다.",
+        "score": 3,
+        "priority_label": "중",
+        "guide_hits": [
+          "고액",
+          "지연",
+          "환불"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 482,
+        "output_tokens": 508,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 5.833220099972095
+      }
+    },
+    {
+      "inquiry_id": "Q010",
+      "inquiry_text": "ORD-1017 주문을 취소했는데 결제 취소 문자가 안 와요. 카드 결제가 취소됐는지 확인해 주세요.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 103,
+          "output_tokens": 28,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 0.5906465000007302,
+          "result": {
+            "category": "환불·교환",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 124,
+          "output_tokens": 70,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.2449613999924622,
+          "result": {
+            "order_id": "ORD-1017",
+            "product": null,
+            "issue_summary": "주문 취소 후 결제 취소 문자 미수신, 카드 결제 취소 여부 확인 요청"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": true,
+          "seconds": 0.0010955999605357647,
+          "result": "FOUND"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 286,
+          "output_tokens": 237,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 2.1829285999992862,
+          "result": {
+            "reasoning": "주문을 취소했는데 결제 취소 문자가 오지 않아 카드 결제 취소 여부 확인을 요청하는 건으로, 환불·취소 처리 확인에 해당하는 중 기준이다. 주문 금액은 35,000원으로 5만원 미만이고 배송 지연이나 안전 위험, 외부 신고 예고, 반복 문의는 없으므로 상이 아닌 중으로 판단한다. 같은 중 안에서 결제 취소 확인이 필요한 상황이지만 긴급성은 높지 않아 중간 이하인 3점을 준다.",
+            "score": 3,
+            "priority_label": "중"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "주문을 취소했는데 결제 취소 문자가 오지 않아 카드 결제 취소 여부 확인을 요청하는 건으로, 환불·취소 처리 확인에 해당하는 중 기준이다. 주문 금액은 35,000원으로 5만원 미만이고 배송 지연이나 안전 위험, 외부 신고 예고, 반복 문의는 없으므로 상이 아닌 중으로 판단한다. 같은 중 안에서 결제 취소 확인이 필요한 상황이지만 긴급성은 높지 않아 중간 이하인 3점을 준다.",
+        "score": 3,
+        "priority_label": "중",
+        "guide_hits": [
+          "5만원",
+          "지연",
+          "안전",
+          "신고",
+          "반복",
+          "환불"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 513,
+        "output_tokens": 335,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 4.018536499992479
+      }
+    },
+    {
+      "inquiry_id": "Q011",
+      "inquiry_text": "배송이 너무 늦어요. 빨리 보내주세요.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 71,
+          "output_tokens": 32,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 1.1984038000227883,
+          "result": {
+            "category": "배송",
+            "answerable": false,
+            "missing_info": [
+              "주문번호"
+            ]
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": false,
+          "note": "앞 단계에서 멈춰 호출 안 함"
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": false,
+          "note": "앞 단계에서 멈춰 호출 안 함"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": false,
+          "note": "앞 단계에서 멈춰 호출 안 함"
+        }
+      ],
+      "status": "insufficient_info",
+      "stopped_at": "분류",
+      "reason": "답변 불가 (정보 부족)",
+      "missing_info": [
+        "주문번호"
+      ],
+      "result": null,
+      "totals": {
+        "ai_calls": 1,
+        "input_tokens": 71,
+        "output_tokens": 32,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2498,
+        "seconds": 1.1984038000227883
+      }
+    },
+    {
+      "inquiry_id": "Q012",
+      "inquiry_text": "환불 처리 좀 빨리 부탁드려요",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 67,
+          "output_tokens": 155,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 1.318089600012172,
+          "result": {
+            "category": "환불·교환",
+            "answerable": false,
+            "missing_info": [
+              "주문번호"
+            ]
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": false,
+          "note": "앞 단계에서 멈춰 호출 안 함"
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": false,
+          "note": "앞 단계에서 멈춰 호출 안 함"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": false,
+          "note": "앞 단계에서 멈춰 호출 안 함"
+        }
+      ],
+      "status": "insufficient_info",
+      "stopped_at": "분류",
+      "reason": "답변 불가 (정보 부족)",
+      "missing_info": [
+        "주문번호"
+      ],
+      "result": null,
+      "totals": {
+        "ai_calls": 1,
+        "input_tokens": 67,
+        "output_tokens": 155,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2498,
+        "seconds": 1.318089600012172
+      }
+    },
+    {
+      "inquiry_id": "Q013",
+      "inquiry_text": "ORD-9921 주문한 키보드는 언제 오나요?",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 71,
+          "output_tokens": 25,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 0.9757717000320554,
+          "result": {
+            "category": "배송",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 92,
+          "output_tokens": 42,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.8325350999948569,
+          "result": {
+            "order_id": "ORD-9921",
+            "product": "키보드",
+            "issue_summary": "배송 일정 문의"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": true,
+          "seconds": 0.00029779999749735,
+          "result": "NOT_FOUND"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": false,
+          "note": "앞 단계에서 멈춰 호출 안 함"
+        }
+      ],
+      "status": "insufficient_info",
+      "stopped_at": "주문 조회",
+      "reason": "주문번호 ORD-9921가 주문 목록에 없음",
+      "missing_info": [
+        "확인 가능한 주문번호"
+      ],
+      "result": null,
+      "totals": {
+        "ai_calls": 2,
+        "input_tokens": 163,
+        "output_tokens": 67,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4482,
+        "seconds": 2.8083068000269122
+      }
+    },
+    {
+      "inquiry_id": "Q014",
+      "inquiry_text": "ORD-1015 키보드 주문했는데 배송지를 바꾸고 싶어요. 아직 출고 전이죠?",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 93,
+          "output_tokens": 25,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 1.2454804999870248,
+          "result": {
+            "category": "배송",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 114,
+          "output_tokens": 56,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.21816819999367,
+          "result": {
+            "order_id": "ORD-1015",
+            "product": "키보드",
+            "issue_summary": "배송지 변경 요청 (출고 전 여부 문의)"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": true,
+          "seconds": 0.0015948000364005566,
+          "result": "FOUND"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 263,
+          "output_tokens": 442,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 3.4627542999805883,
+          "result": {
+            "reasoning": "배송지 변경 요청이고 상태가 결제완료로 아직 출고 전이라 출고 전 처리 기한이 있는 변경 요청에 해당한다. 지연은 0일이고 주문 금액 59,000원은 하자, 분실, 누락, 지연이 없으므로 상 기준에는 해당하지 않아 중으로 판단하며, 처리 기한이 있어 중 범위에서 높은 점수를 준다.",
+            "score": 3,
+            "priority_label": "중"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "배송지 변경 요청이고 상태가 결제완료로 아직 출고 전이라 출고 전 처리 기한이 있는 변경 요청에 해당한다. 지연은 0일이고 주문 금액 59,000원은 하자, 분실, 누락, 지연이 없으므로 상 기준에는 해당하지 않아 중으로 판단하며, 처리 기한이 있어 중 범위에서 높은 점수를 준다.",
+        "score": 3,
+        "priority_label": "중",
+        "guide_hits": [
+          "지연"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 470,
+        "output_tokens": 523,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 5.926402999961283
+      }
+    },
+    {
+      "inquiry_id": "Q015",
+      "inquiry_text": "ORD-1024 이어폰을 받았는데 포장 박스가 많이 찌그러져 있었어요. 제품은 괜찮은 것 같은데 참고하시라고 남겨요.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 116,
+          "output_tokens": 183,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 1.594226700020954,
+          "result": {
+            "category": "배송",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 137,
+          "output_tokens": 57,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.1987407999695279,
+          "result": {
+            "order_id": "ORD-1024",
+            "product": "이어폰",
+            "issue_summary": "배송 포장 박스가 많이 찌그러져 도착함"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": true,
+          "seconds": 0.001131800003349781,
+          "result": "FOUND"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 286,
+          "output_tokens": 173,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 1.9949684000457637,
+          "result": {
+            "reasoning": "포장 박스가 찌그러진 상태로 도착했지만 제품은 괜찮다고 하였고, 지연 일수는 0일이며 주문 금액 89,000원은 하자나 분실에 해당하지 않으므로 상 기준에 맞지 않는다. 제품 하자나 누락이 없는 경미한 포장 문제이고 참고용 문의이므로 우선순위는 하로 판단한다.",
+            "score": 1,
+            "priority_label": "하"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "포장 박스가 찌그러진 상태로 도착했지만 제품은 괜찮다고 하였고, 지연 일수는 0일이며 주문 금액 89,000원은 하자나 분실에 해당하지 않으므로 상 기준에 맞지 않는다. 제품 하자나 누락이 없는 경미한 포장 문제이고 참고용 문의이므로 우선순위는 하로 판단한다.",
+        "score": 1,
+        "priority_label": "하",
+        "guide_hits": [
+          "지연"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 539,
+        "output_tokens": 413,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 4.787935900036246
+      }
+    },
+    {
+      "inquiry_id": "Q016",
+      "inquiry_text": "스마트 체중계가 안드로이드 건강 앱이랑도 연동되나요? 아이폰 건강 앱만 되는 건 아닌지 궁금해요.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 108,
+          "output_tokens": 27,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 1.0079116999986582,
+          "result": {
+            "category": "상품설명",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 129,
+          "output_tokens": 52,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.3255192999495193,
+          "result": {
+            "order_id": null,
+            "product": "스마트 체중계",
+            "issue_summary": "안드로이드 건강 앱 연동 여부 문의"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": false,
+          "note": "주문번호 없음 → 조회 안 함"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 233,
+          "output_tokens": 168,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 1.6231304000248201,
+          "result": {
+            "reasoning": "단순 상품 정보 문의로, 안드로이드 건강 앱 연동 여부를 묻는 내용이며 안전 위험, 지연, 환불, 하자 등 상 또는 중 기준에 해당하지 않는다. 주문 번호와 주문 정보도 없어 금액이나 지연 일수를 근거로 삼을 수 없으므로 우선순위를 하로 판단한다.",
+            "score": 1,
+            "priority_label": "하"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "단순 상품 정보 문의로, 안드로이드 건강 앱 연동 여부를 묻는 내용이며 안전 위험, 지연, 환불, 하자 등 상 또는 중 기준에 해당하지 않는다. 주문 번호와 주문 정보도 없어 금액이나 지연 일수를 근거로 삼을 수 없으므로 우선순위를 하로 판단한다.",
+        "score": 1,
+        "priority_label": "하",
+        "guide_hits": [
+          "지연",
+          "안전",
+          "환불",
+          "단순"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 470,
+        "output_tokens": 247,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 3.9565613999729976
+      }
+    },
+    {
+      "inquiry_id": "Q017",
+      "inquiry_text": "ORD-1019 키보드를 산 지 2주 됐는데 방향키가 눌러도 반응이 없어요. 교환이나 AS를 원합니다.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 105,
+          "output_tokens": 25,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 0.6140447000507265,
+          "result": {
+            "category": "품질",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 126,
+          "output_tokens": 55,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.30203329998767,
+          "result": {
+            "order_id": "ORD-1019",
+            "product": "키보드",
+            "issue_summary": "방향키 무반응으로 교환 또는 AS 요청"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": true,
+          "seconds": 0.0010488000116311014,
+          "result": "FOUND"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 274,
+          "output_tokens": 297,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 3.6744185999850743,
+          "result": {
+            "reasoning": "주문 금액이 59,000원으로 5만원 이상이고 방향키 무반응이라는 하자에 대해 교환 또는 AS를 요청하고 있어 상 기준에 해당한다. 지연은 0일이고 안전 위험이나 반복 문의, 외부 신고 예고는 없으므로 상 범위 안에서 4점을 준다.",
+            "score": 4,
+            "priority_label": "상"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "주문 금액이 59,000원으로 5만원 이상이고 방향키 무반응이라는 하자에 대해 교환 또는 AS를 요청하고 있어 상 기준에 해당한다. 지연은 0일이고 안전 위험이나 반복 문의, 외부 신고 예고는 없으므로 상 범위 안에서 4점을 준다.",
+        "score": 4,
+        "priority_label": "상",
+        "guide_hits": [
+          "5만원",
+          "지연",
+          "안전",
+          "신고",
+          "반복",
+          "교환"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 505,
+        "output_tokens": 377,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 5.590496600023471
+      }
+    },
+    {
+      "inquiry_id": "Q018",
+      "inquiry_text": "ORD-1020 충전기를 2개 샀는데 하나는 폰 케이스를 끼우면 충전이 안 돼요. 교환하고 싶은데 왕복 배송비는 누가 내나요?",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 122,
+          "output_tokens": 191,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 1.6436184999765828,
+          "result": {
+            "category": "환불·교환",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 143,
+          "output_tokens": 76,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.3465487000066787,
+          "result": {
+            "order_id": "ORD-1020",
+            "product": "충전기",
+            "issue_summary": "폰 케이스를 끼우면 충전이 안 되어 교환 요청, 왕복 배송비 부담 문의"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": true,
+          "seconds": 0.001118200016207993,
+          "result": "FOUND"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 313,
+          "output_tokens": 353,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 2.641892999992706,
+          "result": {
+            "reasoning": "주문 금액이 70,000원으로 5만원 이상이고 충전이 안 되는 하자에 따른 교환 요청이므로 상 기준에 해당한다. 지연은 0일이라 지연 기준은 적용되지 않는다. 다만 케이스를 끼울 때만 충전이 안 되는 증상이라 긴급도는 최고 수준은 아니어서 4점으로 판단한다.",
+            "score": 4,
+            "priority_label": "상"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "주문 금액이 70,000원으로 5만원 이상이고 충전이 안 되는 하자에 따른 교환 요청이므로 상 기준에 해당한다. 지연은 0일이라 지연 기준은 적용되지 않는다. 다만 케이스를 끼울 때만 충전이 안 되는 증상이라 긴급도는 최고 수준은 아니어서 4점으로 판단한다.",
+        "score": 4,
+        "priority_label": "상",
+        "guide_hits": [
+          "5만원",
+          "지연",
+          "교환"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 578,
+        "output_tokens": 620,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 5.632060199975967
+      }
+    },
+    {
+      "inquiry_id": "Q019",
+      "inquiry_text": "ORD-1029 스피커 배송이 계속 늦어지고 있어요. 이번 주말에 써야 해서 급한데 오늘 중에 도착 가능한가요?",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 110,
+          "output_tokens": 25,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 1.0835138999973424,
+          "result": {
+            "category": "배송",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 131,
+          "output_tokens": 67,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.192787199979648,
+          "result": {
+            "order_id": "ORD-1029",
+            "product": "스피커",
+            "issue_summary": "배송이 계속 지연되어 주말 사용 전 오늘 중 도착을 요청함"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": true,
+          "seconds": 0.0011573000228963792,
+          "result": "FOUND"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 290,
+          "output_tokens": 136,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 1.726495500013698,
+          "result": {
+            "reasoning": "배송이 예정일 2026-11-18보다 6일 지연되어 예정일보다 5일 이상 늦은 경우에 해당하므로 금액과 상관없이 상으로 판단한다. 결제 금액 79,000원도 5만원 이상이라 상 기준을 추가로 뒷받침한다.",
+            "score": 5,
+            "priority_label": "상"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "배송이 예정일 2026-11-18보다 6일 지연되어 예정일보다 5일 이상 늦은 경우에 해당하므로 금액과 상관없이 상으로 판단한다. 결제 금액 79,000원도 5만원 이상이라 상 기준을 추가로 뒷받침한다.",
+        "score": 5,
+        "priority_label": "상",
+        "guide_hits": [
+          "5만원",
+          "지연",
+          "예정일"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 531,
+        "output_tokens": 228,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 4.002796599990688
+      }
+    },
+    {
+      "inquiry_id": "Q020",
+      "inquiry_text": "상세페이지에는 IPX7 방수라고 되어 있는데 설명서에는 생활방수만 된다고 적혀 있어요. 어느 쪽이 맞나요? ORD-1011 스피커입니다.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 125,
+          "output_tokens": 27,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 1.983158499991987,
+          "result": {
+            "category": "상품설명",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 146,
+          "output_tokens": 72,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.5945892999880016,
+          "result": {
+            "order_id": "ORD-1011",
+            "product": "스피커",
+            "issue_summary": "상세페이지의 IPX7 방수 표기와 설명서의 생활방수 표기 불일치 문의"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": true,
+          "seconds": 0.001145399990491569,
+          "result": "FOUND"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 313,
+          "output_tokens": 242,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 2.2044205999700353,
+          "result": {
+            "reasoning": "상세페이지의 IPX7 방수 표기와 설명서의 생활방수 표기가 달라 확인을 요청하는 문의이며, 배송은 완료되었고 지연은 0일이다. 표기 불일치가 실제 기능과 크게 다른 과장이나 허위 의심에 해당하는지는 원문만으로 판단할 수 없고, 단순 표기 차이 확인에 가까우므로 경미한 표기 차이로 보아 우선순위를 하로 판단한다. 결제 금액 79,000원은 하자나 분실이 아니므로 상 기준에 해당하지 않는다.",
+            "score": 1,
+            "priority_label": "하"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "상세페이지의 IPX7 방수 표기와 설명서의 생활방수 표기가 달라 확인을 요청하는 문의이며, 배송은 완료되었고 지연은 0일이다. 표기 불일치가 실제 기능과 크게 다른 과장이나 허위 의심에 해당하는지는 원문만으로 판단할 수 없고, 단순 표기 차이 확인에 가까우므로 경미한 표기 차이로 보아 우선순위를 하로 판단한다. 결제 금액 79,000원은 하자나 분실이 아니므로 상 기준에 해당하지 않는다.",
+        "score": 1,
+        "priority_label": "하",
+        "guide_hits": [
+          "지연",
+          "단순"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 584,
+        "output_tokens": 341,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 5.782168399950024
+      }
+    },
+    {
+      "inquiry_id": "Q021",
+      "inquiry_text": "고객센터 전화가 계속 연결이 안 돼서 여기에 남겨요. 상담 운영 시간이 어떻게 되나요?",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 99,
+          "output_tokens": 25,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 1.0733561999513768,
+          "result": {
+            "category": "기타",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 120,
+          "output_tokens": 51,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.0100403999676928,
+          "result": {
+            "order_id": null,
+            "product": null,
+            "issue_summary": "고객센터 전화 연결 불가와 상담 운영 시간 문의"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": false,
+          "note": "주문번호 없음 → 조회 안 함"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 223,
+          "output_tokens": 140,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 2.0976806999533437,
+          "result": {
+            "reasoning": "문의는 고객센터 전화 연결 불가와 상담 운영 시간 확인이며, 주문 번호나 상품 정보가 없고 금액이나 지연 일수를 판단할 근거도 없다. 운영시간 문의는 하 등급 기준에 해당하므로 우선순위를 하로 판단한다.",
+            "score": 1,
+            "priority_label": "하"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "문의는 고객센터 전화 연결 불가와 상담 운영 시간 확인이며, 주문 번호나 상품 정보가 없고 금액이나 지연 일수를 판단할 근거도 없다. 운영시간 문의는 하 등급 기준에 해당하므로 우선순위를 하로 판단한다.",
+        "score": 1,
+        "priority_label": "하",
+        "guide_hits": [
+          "지연"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 442,
+        "output_tokens": 216,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 4.181077299872413
+      }
+    },
+    {
+      "inquiry_id": "Q022",
+      "inquiry_text": "ORD-1014 이어폰 2개를 주문했는데 1개만 왔어요. 나머지 하나는 어디 있나요?",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 95,
+          "output_tokens": 25,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 1.044026700023096,
+          "result": {
+            "category": "배송",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 116,
+          "output_tokens": 57,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.6978249999810942,
+          "result": {
+            "order_id": "ORD-1014",
+            "product": "이어폰",
+            "issue_summary": "주문한 이어폰 2개 중 1개만 배송됨"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": true,
+          "seconds": 0.0011038000229746103,
+          "result": "FOUND"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 265,
+          "output_tokens": 384,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 3.3502704999991693,
+          "result": {
+            "reasoning": "주문한 이어폰 2개 중 1개가 누락되었고 결제 금액이 178,000원으로 5만원 이상이므로 상 기준에 해당한다. 지연은 2일이라 지연 기준은 아니지만 누락 자체가 상 기준이다. 안전 위험이나 반복 문의, 외부 신고 예고는 없어 같은 등급 안에서 중간 수준으로 판단한다.",
+            "score": 4,
+            "priority_label": "상"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "주문한 이어폰 2개 중 1개가 누락되었고 결제 금액이 178,000원으로 5만원 이상이므로 상 기준에 해당한다. 지연은 2일이라 지연 기준은 아니지만 누락 자체가 상 기준이다. 안전 위험이나 반복 문의, 외부 신고 예고는 없어 같은 등급 안에서 중간 수준으로 판단한다.",
+        "score": 4,
+        "priority_label": "상",
+        "guide_hits": [
+          "5만원",
+          "지연",
+          "안전",
+          "신고",
+          "반복"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 476,
+        "output_tokens": 466,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 6.0921222000033595
+      }
+    },
+    {
+      "inquiry_id": "Q023",
+      "inquiry_text": "ORD-1003 보조배터리를 받았는데 박스에서 꺼내 보니 이미 사용한 흔적이 있어요. 중고를 보낸 거 아닌가요? 환불해 주시지 않으면 소비자원에 신고하겠습니다.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 141,
+          "output_tokens": 325,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 2.4157287999987602,
+          "result": {
+            "category": "품질",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 162,
+          "output_tokens": 79,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.6584804999874905,
+          "result": {
+            "order_id": "ORD-1003",
+            "product": "보조배터리",
+            "issue_summary": "이미 사용한 흔적이 있는 중고 제품을 받아 환불 요구 및 소비자원 신고 예고"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": true,
+          "seconds": 0.0011354999733157456,
+          "result": "FOUND"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 331,
+          "output_tokens": 125,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 1.97319469996728,
+          "result": {
+            "reasoning": "외부 신고 예고(소비자원 신고)가 있고, 주문 금액이 58,000원으로 5만원 이상인 제품의 하자 문의이므로 상 기준에 해당한다. 배송 지연은 0일이라 지연 기준은 적용되지 않는다.",
+            "score": 5,
+            "priority_label": "상"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "외부 신고 예고(소비자원 신고)가 있고, 주문 금액이 58,000원으로 5만원 이상인 제품의 하자 문의이므로 상 기준에 해당한다. 배송 지연은 0일이라 지연 기준은 적용되지 않는다.",
+        "score": 5,
+        "priority_label": "상",
+        "guide_hits": [
+          "5만원",
+          "지연",
+          "신고"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 634,
+        "output_tokens": 529,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 6.047403999953531
+      }
+    },
+    {
+      "inquiry_id": "Q024",
+      "inquiry_text": "세 번째 문의드립니다. ORD-1023 스피커 배송이 계속 늦어지는데 답변이 없네요. 계속 이러면 카드사에 분쟁 신청할 겁니다.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 120,
+          "output_tokens": 25,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 1.1504515999695286,
+          "result": {
+            "category": "배송",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 141,
+          "output_tokens": 66,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.1214680999983102,
+          "result": {
+            "order_id": "ORD-1023",
+            "product": "스피커",
+            "issue_summary": "배송 지연과 답변 없음 (반복 문의와 분쟁 신청 예고)"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": true,
+          "seconds": 0.001149799965787679,
+          "result": "FOUND"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 299,
+          "output_tokens": 229,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 2.0572443999699317,
+          "result": {
+            "reasoning": "이 문의는 세 번째 문의라는 반복 문의에 해당하고, 카드사 분쟁 신청을 예고하고 있어 외부 신고 예고에도 해당한다. 또한 예정일 2026-11-19보다 5일 늦어 지연 기준(5일 이상)에도 해당하며 결제액 79,000원으로 5만원 이상이다. 여러 상 기준에 겹치므로 우선순위는 상이고, 지연과 반복, 분쟁 예고가 모두 겹치는 점을 고려해 최고 점수인 5를 준다.",
+            "score": 5,
+            "priority_label": "상"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "이 문의는 세 번째 문의라는 반복 문의에 해당하고, 카드사 분쟁 신청을 예고하고 있어 외부 신고 예고에도 해당한다. 또한 예정일 2026-11-19보다 5일 늦어 지연 기준(5일 이상)에도 해당하며 결제액 79,000원으로 5만원 이상이다. 여러 상 기준에 겹치므로 우선순위는 상이고, 지연과 반복, 분쟁 예고가 모두 겹치는 점을 고려해 최고 점수인 5를 준다.",
+        "score": 5,
+        "priority_label": "상",
+        "guide_hits": [
+          "5만원",
+          "지연",
+          "예정일",
+          "신고",
+          "반복"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 560,
+        "output_tokens": 320,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 4.3291640999377705
+      }
+    },
+    {
+      "inquiry_id": "Q025",
+      "inquiry_text": "ORD-1021 케이블을 꽂고 폰을 움직이면 충전이 끊겼다 이어졌다 해요. 교환해 주세요.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 102,
+          "output_tokens": 25,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 0.5667681999620982,
+          "result": {
+            "category": "품질",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 123,
+          "output_tokens": 61,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.5797114999732003,
+          "result": {
+            "order_id": "ORD-1021",
+            "product": "케이블",
+            "issue_summary": "케이블 접촉 불량으로 충전이 끊김, 교환 요청"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": true,
+          "seconds": 0.001150699972640723,
+          "result": "FOUND"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 277,
+          "output_tokens": 194,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 1.978362800029572,
+          "result": {
+            "reasoning": "주문 금액이 36,000원으로 5만원 미만이고 지연이 0일이며, 케이블 접촉 불량에 따른 교환 요청이므로 5만원 미만 제품의 하자 처리에 해당해 중 등급으로 판단한다. 안전 위험이나 반복 문의, 외부 신고 예고는 없어 상으로 볼 근거가 없고, 예시 2와 같은 하자 교환 건이므로 점수는 3으로 정한다.",
+            "score": 3,
+            "priority_label": "중"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "주문 금액이 36,000원으로 5만원 미만이고 지연이 0일이며, 케이블 접촉 불량에 따른 교환 요청이므로 5만원 미만 제품의 하자 처리에 해당해 중 등급으로 판단한다. 안전 위험이나 반복 문의, 외부 신고 예고는 없어 상으로 볼 근거가 없고, 예시 2와 같은 하자 교환 건이므로 점수는 3으로 정한다.",
+        "score": 3,
+        "priority_label": "중",
+        "guide_hits": [
+          "5만원",
+          "지연",
+          "안전",
+          "신고",
+          "반복",
+          "교환"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 502,
+        "output_tokens": 280,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 4.1248424999648705
+      }
+    },
+    {
+      "inquiry_id": "Q026",
+      "inquiry_text": "구매 전에 궁금한 게 있어요. 보조배터리 용량이 몇 mAh인가요? 비행기에 들고 타도 되는 용량인지도 알려주세요.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 113,
+          "output_tokens": 27,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 0.5861413000384346,
+          "result": {
+            "category": "상품설명",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 134,
+          "output_tokens": 53,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.6163321000058204,
+          "result": {
+            "order_id": null,
+            "product": "보조배터리",
+            "issue_summary": "용량(mAh)과 기내 반입 가능 여부 문의"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": false,
+          "note": "주문번호 없음 → 조회 안 함"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 239,
+          "output_tokens": 155,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 2.132956599991303,
+          "result": {
+            "reasoning": "구매 전 상품 용량 및 기내 반입 가능 여부를 묻는 단순 상품 정보 문의이며, 주문 번호가 없고 지연이나 하자, 안전 위험, 반복 문의, 외부 신고 예고 등 상 기준이나 중 기준에 해당하는 내용이 없어 우선순위를 하로 판단한다.",
+            "score": 1,
+            "priority_label": "하"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "구매 전 상품 용량 및 기내 반입 가능 여부를 묻는 단순 상품 정보 문의이며, 주문 번호가 없고 지연이나 하자, 안전 위험, 반복 문의, 외부 신고 예고 등 상 기준이나 중 기준에 해당하는 내용이 없어 우선순위를 하로 판단한다.",
+        "score": 1,
+        "priority_label": "하",
+        "guide_hits": [
+          "지연",
+          "안전",
+          "신고",
+          "반복",
+          "단순"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 486,
+        "output_tokens": 235,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 4.335430000035558
+      }
+    },
+    {
+      "inquiry_id": "Q027",
+      "inquiry_text": "ORD-1011 스피커 소리가 한쪽만 나와요. 블루투스를 다시 연결해도 똑같아요.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 94,
+          "output_tokens": 25,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 1.4980588000034913,
+          "result": {
+            "category": "품질",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 115,
+          "output_tokens": 71,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.275913599994965,
+          "result": {
+            "order_id": "ORD-1011",
+            "product": "스피커",
+            "issue_summary": "스피커 한쪽에서만 소리가 나오는 문제, 블루투스 재연결해도 동일"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": true,
+          "seconds": 0.001125000009778887,
+          "result": "FOUND"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 279,
+          "output_tokens": 263,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 3.1469699000008404,
+          "result": {
+            "reasoning": "주문 금액이 79,000원으로 5만원 이상인 제품의 하자 문의이므로 등급 기준상 상에 해당한다. 지연은 0일이지만 하자 자체가 상 기준이다. 안전 위험이나 반복 문의, 외부 신고 예고는 없어 점수는 4로 판단한다.",
+            "score": 4,
+            "priority_label": "상"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "주문 금액이 79,000원으로 5만원 이상인 제품의 하자 문의이므로 등급 기준상 상에 해당한다. 지연은 0일이지만 하자 자체가 상 기준이다. 안전 위험이나 반복 문의, 외부 신고 예고는 없어 점수는 4로 판단한다.",
+        "score": 4,
+        "priority_label": "상",
+        "guide_hits": [
+          "5만원",
+          "지연",
+          "안전",
+          "신고",
+          "반복"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 488,
+        "output_tokens": 359,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 5.920942299999297
+      }
+    },
+    {
+      "inquiry_id": "Q028",
+      "inquiry_text": "ORD-1026 충전기 환불 신청합니다. 단순 변심인데 한 번도 안 썼어요. 기한이 지났나요?",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 99,
+          "output_tokens": 28,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 0.8943182000075467,
+          "result": {
+            "category": "환불·교환",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 120,
+          "output_tokens": 60,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.202935500012245,
+          "result": {
+            "order_id": "ORD-1026",
+            "product": "충전기",
+            "issue_summary": "단순 변심으로 환불 요청, 기한 초과 여부 문의"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": true,
+          "seconds": 0.0011446999851614237,
+          "result": "FOUND"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 274,
+          "output_tokens": 171,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 2.4506403999985196,
+          "result": {
+            "reasoning": "단순 변심에 따른 환불 요청이며 처리 지연이나 안전 위험, 신고 예고, 반복 문의는 없다. 주문 금액이 35,000원으로 5만원 미만이고 배송 지연도 0일이므로 중 등급에 해당한다. 환불 기한 초과 여부를 묻고 있어 같은 중 등급 안에서 보통 수준으로 판단한다.",
+            "score": 2,
+            "priority_label": "중"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "단순 변심에 따른 환불 요청이며 처리 지연이나 안전 위험, 신고 예고, 반복 문의는 없다. 주문 금액이 35,000원으로 5만원 미만이고 배송 지연도 0일이므로 중 등급에 해당한다. 환불 기한 초과 여부를 묻고 있어 같은 중 등급 안에서 보통 수준으로 판단한다.",
+        "score": 2,
+        "priority_label": "중",
+        "guide_hits": [
+          "5만원",
+          "지연",
+          "안전",
+          "신고",
+          "반복",
+          "환불",
+          "단순"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 493,
+        "output_tokens": 259,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 4.547894100018311
+      }
+    },
+    {
+      "inquiry_id": "Q029",
+      "inquiry_text": "제품에 문제가 있어요. 확인해주세요.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 68,
+          "output_tokens": 39,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 1.1703314000042155,
+          "result": {
+            "category": "품질",
+            "answerable": false,
+            "missing_info": [
+              "문제 내용",
+              "주문번호"
+            ]
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": false,
+          "note": "앞 단계에서 멈춰 호출 안 함"
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": false,
+          "note": "앞 단계에서 멈춰 호출 안 함"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": false,
+          "note": "앞 단계에서 멈춰 호출 안 함"
+        }
+      ],
+      "status": "insufficient_info",
+      "stopped_at": "분류",
+      "reason": "답변 불가 (정보 부족)",
+      "missing_info": [
+        "문제 내용",
+        "주문번호"
+      ],
+      "result": null,
+      "totals": {
+        "ai_calls": 1,
+        "input_tokens": 68,
+        "output_tokens": 39,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2498,
+        "seconds": 1.1703314000042155
+      }
+    },
+    {
+      "inquiry_id": "Q030",
+      "inquiry_text": "ORD-1007 키보드 배송 언제쯤 도착하나요? 출고는 되었다고 나와요.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 88,
+          "output_tokens": 25,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 0.9643556000082754,
+          "result": {
+            "category": "배송",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 109,
+          "output_tokens": 320,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 7.70434130000649,
+          "result": {
+            "order_id": "ORD-1007",
+            "product": "키보드",
+            "issue_summary": "출고 완료 후 도착 시기 문의"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": true,
+          "seconds": 0.0007963000098243356,
+          "result": "FOUND"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 251,
+          "output_tokens": 189,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 2.6383758999872953,
+          "result": {
+            "reasoning": "주문 금액은 59,000원으로 5만원 이상이지만 하자, 분실, 누락이나 지연이 없고, 예정일 2026-11-25까지 지연은 0일이며 기준일이 2026-11-24라 아직 예정일 이전이다. 출고 완료 후 도착 시기만 묻는 정상 배송 문의이므로 하 등급으로 판단하고, 지연이 없는 정상 배송이라 최저 점수를 준다.",
+            "score": 1,
+            "priority_label": "하"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "주문 금액은 59,000원으로 5만원 이상이지만 하자, 분실, 누락이나 지연이 없고, 예정일 2026-11-25까지 지연은 0일이며 기준일이 2026-11-24라 아직 예정일 이전이다. 출고 완료 후 도착 시기만 묻는 정상 배송 문의이므로 하 등급으로 판단하고, 지연이 없는 정상 배송이라 최저 점수를 준다.",
+        "score": 1,
+        "priority_label": "하",
+        "guide_hits": [
+          "5만원",
+          "지연",
+          "예정일"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 448,
+        "output_tokens": 534,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 11.30707280000206
+      }
+    },
+    {
+      "inquiry_id": "Q031",
+      "inquiry_text": "ORD-1018 스마트워치를 받았는데 화면에 처음부터 스크래치가 있어요. 교환 부탁드립니다.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 98,
+          "output_tokens": 25,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 3.1140162000083365,
+          "result": {
+            "category": "품질",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 119,
+          "output_tokens": 54,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.307298699975945,
+          "result": {
+            "order_id": "ORD-1018",
+            "product": "스마트워치",
+            "issue_summary": "화면 스크래치 불량으로 교환 요청"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": true,
+          "seconds": 0.0005447000148706138,
+          "result": "FOUND"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 263,
+          "output_tokens": 320,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 2.1079766000038944,
+          "result": {
+            "reasoning": "주문 금액이 249,000원으로 5만원 이상이고 화면 스크래치라는 하자에 대한 교환 요청이므로 상 등급에 해당한다. 지연은 0일이며 안전 위험이나 반복 문의, 신고 예고는 없어 상 범위 안에서 4점으로 판단한다.",
+            "score": 4,
+            "priority_label": "상"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "주문 금액이 249,000원으로 5만원 이상이고 화면 스크래치라는 하자에 대한 교환 요청이므로 상 등급에 해당한다. 지연은 0일이며 안전 위험이나 반복 문의, 신고 예고는 없어 상 범위 안에서 4점으로 판단한다.",
+        "score": 4,
+        "priority_label": "상",
+        "guide_hits": [
+          "5만원",
+          "지연",
+          "안전",
+          "신고",
+          "반복",
+          "교환"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 480,
+        "output_tokens": 399,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 6.529291499988176
+      }
+    },
+    {
+      "inquiry_id": "Q032",
+      "inquiry_text": "ORD-1025 보조배터리 주문을 취소하고 싶어요. 아직 배송준비 상태인데 가능한가요?",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 95,
+          "output_tokens": 28,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 1.0181344999582507,
+          "result": {
+            "category": "환불·교환",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 116,
+          "output_tokens": 59,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.1869586000102572,
+          "result": {
+            "order_id": "ORD-1025",
+            "product": "보조배터리",
+            "issue_summary": "배송준비 상태의 주문 취소 가능 여부 문의"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": true,
+          "seconds": 0.0011412999592721462,
+          "result": "FOUND"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 268,
+          "output_tokens": 167,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 1.8394347000285052,
+          "result": {
+            "reasoning": "출고 전 처리 기한이 있는 주문 취소 요청에 해당하고, 결제 금액은 29,000원으로 5만원 미만이며 지연은 0일이라 상 기준에 해당하지 않는다. 따라서 중 등급으로 판단하며, 배송준비 상태라 출고 전 처리가 필요하므로 중 범위 상단에 가까운 3점을 준다.",
+            "score": 3,
+            "priority_label": "중"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "출고 전 처리 기한이 있는 주문 취소 요청에 해당하고, 결제 금액은 29,000원으로 5만원 미만이며 지연은 0일이라 상 기준에 해당하지 않는다. 따라서 중 등급으로 판단하며, 배송준비 상태라 출고 전 처리가 필요하므로 중 범위 상단에 가까운 3점을 준다.",
+        "score": 3,
+        "priority_label": "중",
+        "guide_hits": [
+          "5만원",
+          "지연"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 479,
+        "output_tokens": 254,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 4.044527799997013
+      }
+    },
+    {
+      "inquiry_id": "Q033",
+      "inquiry_text": "음질 좋고 배터리도 오래가요. 가격 대비 만족합니다. 추천해요!",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 84,
+          "output_tokens": 25,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 0.9993754999595694,
+          "result": {
+            "category": "기타",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 105,
+          "output_tokens": 24,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.1305480999872088,
+          "result": {
+            "order_id": null,
+            "product": null,
+            "issue_summary": null
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": false,
+          "note": "앞 단계에서 멈춰 호출 안 함"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": false,
+          "note": "앞 단계에서 멈춰 호출 안 함"
+        }
+      ],
+      "status": "insufficient_info",
+      "stopped_at": "추출",
+      "reason": "문제 내용을 알 수 없음",
+      "missing_info": [
+        "문제 내용"
+      ],
+      "result": null,
+      "totals": {
+        "ai_calls": 2,
+        "input_tokens": 189,
+        "output_tokens": 49,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4482,
+        "seconds": 2.1299235999467783
+      }
+    },
+    {
+      "inquiry_id": "Q034",
+      "inquiry_text": "배송은 빨랐는데 생각보다 체중계 측정값이 들쭉날쭉해요. 별 3개 드립니다.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 95,
+          "output_tokens": 402,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 2.7979461000068113,
+          "result": {
+            "category": "품질",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 116,
+          "output_tokens": 52,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.4792861000169069,
+          "result": {
+            "order_id": null,
+            "product": "체중계",
+            "issue_summary": "측정값이 들쭉날쭉해서 정확도에 불만족"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": false,
+          "note": "앞 단계에서 멈춰 호출 안 함"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": false,
+          "note": "앞 단계에서 멈춰 호출 안 함"
+        }
+      ],
+      "status": "insufficient_info",
+      "stopped_at": "추출",
+      "reason": "품질 문의인데 주문번호가 없음",
+      "missing_info": [
+        "주문번호"
+      ],
+      "result": null,
+      "totals": {
+        "ai_calls": 2,
+        "input_tokens": 211,
+        "output_tokens": 454,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4482,
+        "seconds": 4.277232200023718
+      }
+    },
+    {
+      "inquiry_id": "Q035",
+      "inquiry_text": "상세페이지에는 방수라고 했는데 물에 살짝 닿았다고 이어폰이 고장 났어요. 이거 과대광고 아닌가요?",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 106,
+          "output_tokens": 257,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 3.0803336999961175,
+          "result": {
+            "category": "상품설명",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 127,
+          "output_tokens": 59,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.7949094999930821,
+          "result": {
+            "order_id": null,
+            "product": "이어폰",
+            "issue_summary": "상세페이지 방수 표기와 달리 물에 살짝 닿아 고장남"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": false,
+          "note": "주문번호 없음 → 조회 안 함"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 238,
+          "output_tokens": 504,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 3.7487989999935962,
+          "result": {
+            "reasoning": "상세페이지의 방수 표기와 실제 제품이 물에 살짝 닿아 고장난 점을 근거로 과장, 허위 광고 의심이 있어 중 등급으로 판단한다. 주문번호가 없어 주문 금액과 지연 여부는 확인할 수 없고, 화재나 외부 신고 예고도 없으며, 물에 살짝 닿은 정도라 긴급성은 높지 않아 점수는 2로 정한다.",
+            "score": 2,
+            "priority_label": "중"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "상세페이지의 방수 표기와 실제 제품이 물에 살짝 닿아 고장난 점을 근거로 과장, 허위 광고 의심이 있어 중 등급으로 판단한다. 주문번호가 없어 주문 금액과 지연 여부는 확인할 수 없고, 화재나 외부 신고 예고도 없으며, 물에 살짝 닿은 정도라 긴급성은 높지 않아 점수는 2로 정한다.",
+        "score": 2,
+        "priority_label": "중",
+        "guide_hits": [
+          "지연",
+          "신고"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 471,
+        "output_tokens": 820,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 8.624042199982796
+      }
+    },
+    {
+      "inquiry_id": "Q036",
+      "inquiry_text": "택배가 5일이나 걸렸어요. 다음엔 다른 곳에서 살래요.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 82,
+          "output_tokens": 25,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 1.043573600007221,
+          "result": {
+            "category": "배송",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 103,
+          "output_tokens": 50,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 0.9543997999862768,
+          "result": {
+            "order_id": null,
+            "product": null,
+            "issue_summary": "배송이 5일 걸려 불만족, 재구매 의사 없음"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": false,
+          "note": "앞 단계에서 멈춰 호출 안 함"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": false,
+          "note": "앞 단계에서 멈춰 호출 안 함"
+        }
+      ],
+      "status": "insufficient_info",
+      "stopped_at": "추출",
+      "reason": "배송 문의인데 주문번호가 없음",
+      "missing_info": [
+        "주문번호"
+      ],
+      "result": null,
+      "totals": {
+        "ai_calls": 2,
+        "input_tokens": 185,
+        "output_tokens": 75,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4482,
+        "seconds": 1.9979733999934979
+      }
+    },
+    {
+      "inquiry_id": "Q037",
+      "inquiry_text": "스마트워치 충전할 때 발열이 너무 심해요. 손목에 화상 입을 뻔했습니다.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 90,
+          "output_tokens": 25,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 1.0633477999945171,
+          "result": {
+            "category": "품질",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 111,
+          "output_tokens": 50,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 0.6451014999765903,
+          "result": {
+            "order_id": null,
+            "product": "스마트워치",
+            "issue_summary": "충전 중 발열이 심해 화상 위험 발생"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": false,
+          "note": "앞 단계에서 멈춰 호출 안 함"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": false,
+          "note": "앞 단계에서 멈춰 호출 안 함"
+        }
+      ],
+      "status": "insufficient_info",
+      "stopped_at": "추출",
+      "reason": "품질 문의인데 주문번호가 없음",
+      "missing_info": [
+        "주문번호"
+      ],
+      "result": null,
+      "totals": {
+        "ai_calls": 2,
+        "input_tokens": 201,
+        "output_tokens": 75,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4482,
+        "seconds": 1.7084492999711074
+      }
+    },
+    {
+      "inquiry_id": "Q038",
+      "inquiry_text": "키보드 타건감 좋고 디자인도 예뻐요. 노트북이랑 태블릿 둘 다 연결돼서 편해요.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 99,
+          "output_tokens": 25,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 1.268448700022418,
+          "result": {
+            "category": "기타",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 120,
+          "output_tokens": 33,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 0.666112000006251,
+          "result": {
+            "order_id": null,
+            "product": "키보드",
+            "issue_summary": "만족 후기"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": false,
+          "note": "주문번호 없음 → 조회 안 함"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 203,
+          "output_tokens": 121,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 1.4053123000194319,
+          "result": {
+            "reasoning": "문의 원문은 키보드의 타건감과 디자인에 대한 칭찬 후기이며 조치가 필요한 문제가 없다. 주문번호도 없고 지연이나 금액 조건에 해당하지 않으므로 하 등급으로 판단한다.",
+            "score": 1,
+            "priority_label": "하"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "문의 원문은 키보드의 타건감과 디자인에 대한 칭찬 후기이며 조치가 필요한 문제가 없다. 주문번호도 없고 지연이나 금액 조건에 해당하지 않으므로 하 등급으로 판단한다.",
+        "score": 1,
+        "priority_label": "하",
+        "guide_hits": [
+          "지연"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 422,
+        "output_tokens": 179,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 3.339873000048101
+      }
+    },
+    {
+      "inquiry_id": "Q039",
+      "inquiry_text": "케이블이 설명에는 1m라고 되어 있는데 실제로는 훨씬 짧아요. 상세 정보 수정해 주세요.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 100,
+          "output_tokens": 27,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 1.075920999981463,
+          "result": {
+            "category": "상품설명",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 121,
+          "output_tokens": 52,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 2.1130590999964625,
+          "result": {
+            "order_id": null,
+            "product": "케이블",
+            "issue_summary": "상품 설명의 길이(1m)와 실제 길이가 다름"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": false,
+          "note": "주문번호 없음 → 조회 안 함"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 225,
+          "output_tokens": 124,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2538,
+          "seconds": 1.3778082000208087,
+          "result": {
+            "reasoning": "상품 설명의 길이 표기와 실제 길이가 다른 문제로, 경미한 표기 차이에 해당하며 주문 번호도 없고 지연이나 안전 위험, 금액 기준 해당 사항이 없어 우선순위를 하로 판단한다.",
+            "score": 1,
+            "priority_label": "하"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "result": {
+        "reasoning": "상품 설명의 길이 표기와 실제 길이가 다른 문제로, 경미한 표기 차이에 해당하며 주문 번호도 없고 지연이나 안전 위험, 금액 기준 해당 사항이 없어 우선순위를 하로 판단한다.",
+        "score": 1,
+        "priority_label": "하",
+        "guide_hits": [
+          "지연",
+          "안전"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 446,
+        "output_tokens": 203,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7020,
+        "seconds": 4.566788299998734
+      }
+    },
+    {
+      "inquiry_id": "Q040",
+      "inquiry_text": "포장도 꼼꼼하고 배송도 빨라서 좋았어요. 상품도 설명 그대로네요.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 90,
+          "output_tokens": 25,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2498,
+          "seconds": 0.6002719000098296,
+          "result": {
+            "category": "기타",
+            "answerable": true,
+            "missing_info": []
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 111,
+          "output_tokens": 24,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1984,
+          "seconds": 1.625004599976819,
+          "result": {
+            "order_id": null,
+            "product": null,
+            "issue_summary": null
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": false,
+          "note": "앞 단계에서 멈춰 호출 안 함"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": false,
+          "note": "앞 단계에서 멈춰 호출 안 함"
+        }
+      ],
+      "status": "insufficient_info",
+      "stopped_at": "추출",
+      "reason": "문제 내용을 알 수 없음",
+      "missing_info": [
+        "문제 내용"
+      ],
+      "result": null,
+      "totals": {
+        "ai_calls": 2,
+        "input_tokens": 201,
+        "output_tokens": 49,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4482,
+        "seconds": 2.2252764999866486
+      }
+    },
+    {
+      "inquiry_id": "W001",
+      "inquiry_text": "주문번호 ORD-1001 무선 이어폰이 아직 도착하지 않았어요.",
+      "steps": [
+        {
+          "name": "분류",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 2,
+          "output_tokens": 179,
+          "cache_creation_input_tokens": 4329,
+          "cache_read_input_tokens": 0,
+          "seconds": 8.12407100002747,
+          "result": {
+            "category": "배송",
+            "answerable": true,
+            "missing_info": [],
+            "safety_risk": false
+          }
+        },
+        {
+          "name": "추출",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 2,
+          "output_tokens": 127,
+          "cache_creation_input_tokens": 3471,
+          "cache_read_input_tokens": 0,
+          "seconds": 2.771606200025417,
+          "result": {
+            "order_id": "ORD-1001",
+            "product": "무선 이어폰",
+            "issue_summary": "주문한 상품이 아직 도착하지 않음"
+          }
+        },
+        {
+          "name": "주문 조회",
+          "kind": "코드",
+          "called": true,
+          "seconds": 0.0007106999983079731,
+          "result": "FOUND"
+        },
+        {
+          "name": "스코어",
+          "kind": "AI",
+          "called": true,
+          "stop_reason": "end_turn",
+          "input_tokens": 2,
+          "output_tokens": 590,
+          "cache_creation_input_tokens": 3938,
+          "cache_read_input_tokens": 0,
+          "seconds": 4.940739300043788,
+          "result": {
+            "reasoning": "주문 정보상 예정일 2026-11-14에서 기준일 2026-11-24까지 10일 지연되었고, 결제금액은 89,000원으로 5만원 이상이다. 예정일보다 5일 이상 지연되었고 5만원 이상 주문이 3일 이상 지연되었으므로 상 기준에 해당한다. 고객 주장과 주문 정보가 일치하며 아직 배송 중이므로 분실이 아닌 지연으로 본다. 지연 일수가 기준보다 훨씬 길고 금액도 높아 상 안에서 가장 급한 편으로 판단한다.",
+            "score": 5,
+            "priority_label": "상"
+          }
+        }
+      ],
+      "status": "ok",
+      "stopped_at": null,
+      "reason": null,
+      "missing_info": [],
+      "notes": [],
+      "safety_risk": false,
+      "result": {
+        "reasoning": "주문 정보상 예정일 2026-11-14에서 기준일 2026-11-24까지 10일 지연되었고, 결제금액은 89,000원으로 5만원 이상이다. 예정일보다 5일 이상 지연되었고 5만원 이상 주문이 3일 이상 지연되었으므로 상 기준에 해당한다. 고객 주장과 주문 정보가 일치하며 아직 배송 중이므로 분실이 아닌 지연으로 본다. 지연 일수가 기준보다 훨씬 길고 금액도 높아 상 안에서 가장 급한 편으로 판단한다.",
+        "score": 5,
+        "priority_label": "상",
+        "raw_score": 5,
+        "raw_priority_label": "상",
+        "override": null,
+        "safety_risk": false,
+        "guide_hits": [
+          "5만원",
+          "지연",
+          "예정일"
+        ]
+      },
+      "totals": {
+        "ai_calls": 3,
+        "input_tokens": 6,
+        "output_tokens": 896,
+        "cache_creation_input_tokens": 11738,
+        "cache_read_input_tokens": 0,
+        "seconds": 15.836416500096675
+      },
+      "received_at": "2026-11-25 17:44",
+      "inquiry_type": "문의",
+      "source": "ui"
+    }
+  ]
+}
