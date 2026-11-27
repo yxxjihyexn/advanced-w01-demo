@@ -171,14 +171,19 @@ def imp_fields_e2e(card: dict, rec: dict, row: dict) -> dict | None:
         return None
     lookup = next((s for s in rec.get("steps", []) if s["name"] == "주문 조회" and s.get("called")), None)
     found = lookup is not None and lookup.get("result") == "FOUND"
-    pred_final = row["pred_order"] if found else ""
+    # A 구현 후에는 파이프라인이 '주문 조회' 단계에 실제로 쓴 주문번호·찾은 방법을 남긴다. 없으면(이전 기록) 추출 번호로 읽는다.
+    pred_final = ((lookup.get("order_id") or row["pred_order"]) if found else "")
+    source = (lookup.get("order_source") or "추출") if found else ""
     gold_text = "" if extra["text_order"] == "null" else extra["text_order"]
     gold_ok = card["status"] == "ok"
+    ext_step = _step(rec, "추출")
+    date_fields = imp_date_fields(extra, ((ext_step or {}).get("result") or {}) if ext_step else None)
     return {
+        **date_fields,
         "imp_role": extra["role"],
         "gold_text_order": gold_text,
         "pred_final_order": pred_final,
-        "order_source": "추출" if pred_final else "",
+        "order_source": source,
         # 추출 정답(글에 적힌 번호) 기준. 분류에서 멈춰 추출까지 가지 못한 건은 채점하지 않는다(기존 order_ok와 같은 방식)
         "order_text_ok": (row["pred_order"] == gold_text) if row["ext_reached"] else None,
         # 주문까지 맞음: 최종 상태가 맞고, 정답이 정상이면 최종 주문 = 정답 주문
@@ -192,6 +197,19 @@ def imp_fields_e2e(card: dict, rec: dict, row: dict) -> dict | None:
         "boundary_wrong": (row["ext_reached"] and row["pred_order"] != gold_text and row["pred_order"] != "")
         if extra["role"] == "B경계" else None,
     }
+
+
+def imp_date_fields(extra: dict, ext_result: dict | None) -> dict:
+    """A 판정 카드의 구매일 표현 채점 (설계안 4-5-1 (4)). 추출 결과에 purchase_date_text 칸이 있을 때만(= A를 켠 실행).
+    맞음 = 옮긴 표현을 코드로 바꾼 날짜가 구매일 정답과 같음(구매일 정답이 없는 I10은 날짜가 나오지 않아야 맞음)."""
+    if extra["role"] != "A판정" or ext_result is None or "purchase_date_text" not in ext_result:
+        return {}
+    from src.date_resolve import resolve
+    text = ext_result.get("purchase_date_text") or ""
+    d = resolve(text)
+    got = d.isoformat() if d else ""
+    return {"pred_date_text": text, "pred_purchase_date": got, "gold_purchase_date": extra["purchase_date"],
+            "date_text_ok": got == extra["purchase_date"]}
 
 
 IMP_ROLE_KEYS = {"A판정": "a", "B개선": "b_improve", "B대조": "b_control", "B경계": "b_boundary", "B보완근거": "b_w2", "B확인": "b_check"}
@@ -223,6 +241,14 @@ def summarize_imp_e2e(rows: list[dict]) -> tuple[dict, list[tuple[str, str, str]
             numbers[f"imp_{key}_boundary_wrong"] = bw
             value += f" / 경계 잘못 잡음 {bw}건"
         lines.append((sec, ROLE_LABEL[role], value))
+    dated = [r for r in rows if "date_text_ok" in r]
+    if dated:
+        k = sum(1 for r in dated if r["date_text_ok"])
+        numbers["imp_a_date_text_ok"] = k
+        lines.append((sec, "A 판정 - 구매일 표현 (코드로 바꾼 날짜 = 구매일 정답, 추출까지 간 건)", frac(k, len(dated))))
+        src_a = sum(1 for r in rows if r["order_source"] == "상품명+구매일")
+        numbers["imp_order_by_product_date"] = src_a
+        lines.append((sec, "상품명+구매일로 찾은 주문을 쓴 카드", f"{src_a}건"))
     judged = [r for r in rows if r["imp_role"] not in ("B보완근거", "B확인")]
     numbers["imp_wrong_order_judged"] = sum(1 for r in judged if r["wrong_order"])
     numbers["imp_wrong_order_all"] = sum(1 for r in rows if r["wrong_order"])

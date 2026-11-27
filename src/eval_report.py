@@ -175,6 +175,9 @@ IMP_E2E_COLUMNS = [
 ]
 IMP_EXTRACT_COLUMNS = [("imp_role", "판정용 역할"), ("gold_text_order", "추출 정답(글에 적힌 번호, 빈칸=null)"),
                        ("order_text_ok", "추출 정답 기준 주문번호")]
+# A를 켠 실행에서만 (구매일 표현 칸이 있을 때)
+IMP_DATE_COLUMNS = [("pred_date_text", "예측 구매일 표현"), ("pred_purchase_date", "코드로 바꾼 구매일"),
+                    ("gold_purchase_date", "구매일 정답"), ("date_text_ok", "구매일 표현 맞음")]
 
 
 def columns_for_rows(mode: str, rows: list[dict]):
@@ -182,6 +185,8 @@ def columns_for_rows(mode: str, rows: list[dict]):
     cols = columns_for(mode)
     if any("imp_role" in r for r in rows):
         cols = cols + (IMP_E2E_COLUMNS if mode == "e2e" else IMP_EXTRACT_COLUMNS if mode in ("extract", "merged") else [])
+        if any("date_text_ok" in r for r in rows):
+            cols = cols + IMP_DATE_COLUMNS
     return cols
 
 

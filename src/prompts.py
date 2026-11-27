@@ -30,7 +30,20 @@ def _replace_must(text: str, old: str, new: str) -> str:
     return text.replace(old, new, 1)
 
 
+A_DATE_RULE = (
+    "- 구매일 표현(purchase_date_text)은 고객이 상품을 산(주문한) 날을 가리키는 표현을 원문 글자 그대로 옮긴다. "
+    "(예: \"지난주 금요일\", \"11/20\", \"이번 달 16일\") 날짜를 계산하거나 다른 말로 바꿔 쓰지 않는다. "
+    "받은 날, 도착 예정일, 반품 신청일처럼 구매일이 아닌 날짜는 쓰지 않는다. 구매일 표현이 없으면 null이다."
+)
+
+
 def _apply_variants(stage: str, text: str) -> str:
+    if stage == "extract" and variant_on("A_product_date"):  # 고도화 A: 구매일 표현 칸 설명 한 단락 + 출력 형식
+        text = _replace_must(text, "\n\n# 출력 형식", "\n" + A_DATE_RULE + "\n\n# 출력 형식")
+        text = _replace_must(text, '"issue_summary": "배송이 예정일을 넘겼는데 도착하지 않음"}',
+                             '"issue_summary": "배송이 예정일을 넘겼는데 도착하지 않음", "purchase_date_text": null}')
+        text = _replace_must(text, '{"order_id": null, "product": null, "issue_summary": null}',
+                             '{"order_id": null, "product": null, "issue_summary": null, "purchase_date_text": null}')
     if stage in ("classify", "score") and variant_on("exp8_injection_defense"):
         text = _replace_must(text, "# 출력 형식", INJECTION_RULE + "\n\n# 출력 형식")
     if stage == "classify" and variant_on("exp6_xml_classify"):

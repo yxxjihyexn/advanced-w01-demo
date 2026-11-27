@@ -64,6 +64,8 @@ def score_extract(card: dict, res: dict) -> dict:
     if extra is not None:
         gold_text = "" if extra["text_order"] == "null" else extra["text_order"]
         row.update({"imp_role": extra["role"], "gold_text_order": gold_text, "order_text_ok": usable and pred_order == gold_text})
+        from src.eval_metrics import imp_date_fields  # A를 켠 실행(추출에 구매일 표현 칸이 있음)에서만 구매일 표현 채점
+        row.update(imp_date_fields(extra, parsed if usable else None))
     return row
 
 
@@ -182,6 +184,11 @@ def summarize_extract(rows: list[dict]) -> dict:
                 k = sum(1 for r in rs if r["order_text_ok"])
                 numbers[f"imp_{IMP_ROLE_KEYS[role]}_order_text_ok"] = k
                 lines.append(("판정용 지표", f"  {ROLE_LABEL[role]}", frac(k, len(rs))))
+        dated = [r for r in imp_rows if "date_text_ok" in r]
+        if dated:
+            k = sum(1 for r in dated if r["date_text_ok"])
+            numbers["imp_a_date_text_ok"] = k
+            lines.append(("판정용 지표", "A 판정 - 구매일 표현 (코드로 바꾼 날짜 = 구매일 정답)", frac(k, len(dated))))
     return {"numbers": numbers, "lines": lines}
 
 

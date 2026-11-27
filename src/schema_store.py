@@ -8,6 +8,7 @@ from src import config
 from src.classify import make_api_schema
 
 STAGES = ("classify", "extract", "score")
+A_VARIANT = "A_product_date"  # 고도화 A 실험 변수 (src/pipeline.py와 같은 이름)
 
 
 def load_stage_schemas() -> dict[str, tuple[dict, dict]]:
@@ -19,6 +20,10 @@ def load_stage_schemas() -> dict[str, tuple[dict, dict]]:
         if stage == "score" and "exp3_no_cot_score" in {t.strip() for t in config.VARIANT.split(",")}:
             full["properties"].pop("reasoning")  # 실험 ③: 이유(reasoning) 칸을 스키마에서 뺀다
             full["required"] = [k for k in full["required"] if k != "reasoning"]
+        if stage == "extract" and A_VARIANT in {t.strip() for t in config.VARIANT.split(",")}:
+            # 고도화 A: 구매일 표현 칸 (원문 그대로, 없으면 null). 변수를 켰을 때만 더한다(꺼지면 지금 스키마 그대로)
+            full["properties"]["purchase_date_text"] = {"type": ["string", "null"], "minLength": 1}
+            full["required"] = [*full["required"], "purchase_date_text"]
         api, _removed = make_api_schema(full)
         result[stage] = (full, api)
     # 실험 ⑦: 분류 스키마와 추출 스키마를 합친 스키마 (새 파일 없이 코드로 만든다)

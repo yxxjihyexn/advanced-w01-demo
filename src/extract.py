@@ -97,6 +97,12 @@ def extract_one(client: anthropic.Anthropic, inquiry: dict, full_schema: dict, a
 
     schema_problems = check_schema(full_schema, parsed) if parsed is not None else ["JSON 파싱 실패"]
     halluc = hallucination_flags(inquiry["text"], parsed)
+    # 고도화 A: 구매일 표현이 원문에 없으면(LLM이 바꿔 쓴 경우) 버리고 조회하지 않는다. 오류로 멈추지 않고 기록만 남긴다(설계안 2-2).
+    date_text_dropped = None
+    if isinstance(parsed, dict) and parsed.get("purchase_date_text") and not schema_problems:
+        if _squash(parsed["purchase_date_text"]) not in _squash(inquiry["text"]):
+            date_text_dropped = parsed["purchase_date_text"]
+            parsed["purchase_date_text"] = None
 
     usage = response.usage
     return {
@@ -110,6 +116,7 @@ def extract_one(client: anthropic.Anthropic, inquiry: dict, full_schema: dict, a
         "parse_error": parse_error,
         "schema_problems": schema_problems,
         "hallucination_flags": halluc,
+        "date_text_dropped": date_text_dropped,
         "input_tokens": usage.input_tokens,
         "output_tokens": usage.output_tokens,
         "cache_creation_input_tokens": usage.cache_creation_input_tokens or 0,

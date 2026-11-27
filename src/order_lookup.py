@@ -63,3 +63,28 @@ def lookup_order(order_id: str | None) -> dict:
         if row["order_id"] == key:
             return _to_result(row)
     return {"result": "NOT_FOUND", "reason": f"{key} 주문이 orders.csv에 없음"}
+
+
+# ---- 고도화 A (2026-11-27, 설계안 2-2·2-4): 상품명+구매일로 주문 후보 찾기 (코드) ----
+# 줄여 쓴 상품명도 정식 이름으로 맞춘다 (validate_cards.PRODUCT_ALIASES와 같은 줄임말).
+PRODUCT_SHORT = {
+    "무선 이어폰": ["이어폰"], "블루투스 스피커": ["스피커"], "블루투스 키보드": ["키보드"], "스마트 체중계": ["체중계"],
+    "무선 충전기": ["충전기"], "USB-C 케이블": ["케이블"], "스마트워치": ["워치"], "보조배터리": ["배터리"],
+}
+
+
+def canonical_product(text: str | None) -> str | None:
+    """추출한 상품명을 장부의 정식 상품명으로 바꾼다. 정확히 한 상품에만 맞을 때만 돌려주고, 아니면 None."""
+    if not text:
+        return None
+    t = "".join(text.split()).lower()
+    hits = {name for name, short in PRODUCT_SHORT.items()
+            if any("".join(x.split()).lower() in t for x in [name] + short)}
+    return next(iter(hits)) if len(hits) == 1 else None
+
+
+def find_by_product_date(product_name: str, order_date: str) -> list[str]:
+    """장부에서 상품명이 같고 주문일이 그 날짜(YYYY-MM-DD)인 주문번호 목록. 평가용: 장부 전체에서 찾는다.
+    실제 서비스에서는 반드시 그 고객의 주문 안에서만 찾아야 한다(설계안 2-6 운영 주의)."""
+    return [r["order_id"] for r in read_csv(config.ORDERS_CSV)
+            if r["product_name"] == product_name and r["order_date"] == order_date]

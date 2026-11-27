@@ -29,7 +29,8 @@ from src.extract import extract_one
 from src.merged import CLS_KEYS, EXT_KEYS, merged_one
 from src.intake import load_inquiry
 from src.llm import API_ERRORS, make_client
-from src.order_lookup import lookup_order
+from src.date_resolve import resolve as resolve_date
+from src.order_lookup import canonical_product, find_by_product_date, lookup_order
 from src.schema_store import load_stage_schemas
 from src.score import order_info_text, score_call
 
@@ -47,7 +48,20 @@ A0_STOP_REASON = "A-0: 주문번호만 부족해 추출 뒤 판단, 추출에서
 
 
 def a0_enabled() -> bool:
-    return A0_VARIANT in {t.strip() for t in config.VARIANT.split(",") if t.strip()}
+    """A-0 구조(주문번호만 부족 → 추출 뒤 판단). A를 켜면 A-0 구조도 함께 켜진다(설계안 5장: A = A-0 + 조회)."""
+    tokens = {t.strip() for t in config.VARIANT.split(",") if t.strip()}
+    return A0_VARIANT in tokens or A_VARIANT in tokens
+
+
+# 고도화 A (설계안 2장, 2026-11-27): 변수 'A_product_date'일 때만. A-0으로 추출까지 온 글에 주문번호가 없으면
+# 추출이 옮긴 상품명 + 구매일 표현(purchase_date_text)을 코드가 날짜로 바꾸고(src/date_resolve) 장부에서 찾는다.
+# 후보 1건이면 그 주문으로 진행(주문 추정, 고객 확인 필요), 0건·2건 이상·못 읽음이면 정보 부족(부족한 정보: 주문번호).
+A_VARIANT = "A_product_date"
+A_SOURCE = "상품명+구매일"
+
+
+def a_enabled() -> bool:
+    return A_VARIANT in {t.strip() for t in config.VARIANT.split(",") if t.strip()}
 
 
 class Stop(Exception):
@@ -137,8 +151,25 @@ def run_pipeline(client: anthropic.Anthropic, inquiry: dict, schemas: dict) -> d
             raise Stop("추출", "환각 의심: " + "; ".join(ext["hallucination_flags"]), [], "error")
         ext_p = ext["parsed"]
         order_id = ext_p["order_id"]
-        if a0_routed and order_id is None:  # A-0: 검색 기능이 없으니 지금처럼 정보 부족으로 멈춘다 (A에서는 여기서 상품명+구매일로 찾음)
+        order_source = "추출" if order_id else None
+        if a0_routed and order_id is None and a_enabled():  # A: 상품명+구매일로 장부 검색 (코드)
+            product_name = canonical_product(ext_p.get("product"))
+            date_text = ext_p.get("purchase_date_text")
+            resolved = resolve_date(date_text)
+            candidates = find_by_product_date(product_name, resolved.isoformat()) if product_name and resolved else []
+            record["order_search"] = {"product": product_name, "purchase_date_text": date_text,
+                                      "purchase_date": resolved.isoformat() if resolved else None, "candidates": candidates}
+            if not product_name:
+                raise Stop("추출", "A: 상품명을 읽을 수 없음", ["주문번호"], "insufficient")
+            if resolved is None:
+                raise Stop("추출", "A: 구매일을 읽을 수 없음", ["주문번호"], "insufficient")
+            if len(candidates) != 1:
+                raise Stop("추출", f"A: 상품명+구매일로 찾은 주문 {len(candidates)}건", ["주문번호"], "insufficient")
+            order_id, order_source = candidates[0], A_SOURCE
+            record["notes"].append(f"주문 추정(상품명+구매일 {resolved.isoformat()} → {order_id}), 고객 확인 필요")
+        if a0_routed and order_id is None:  # A-0: 검색 기능이 없으니 지금처럼 정보 부족으로 멈춘다 (A에서는 위에서 상품명+구매일로 찾음)
             raise Stop("추출", A0_STOP_REASON, ["주문번호"], "insufficient")
+        record["order_source"] = order_source
         # 리뷰형 글과 안전 위험 글은 주문번호가 없어도 멈추지 않는다.
         # 리뷰형은 문제 내용이 없어도(칭찬만 있어도) 멈추지 않는다. (LABELING_GUIDE.md v2)
         # 정보·절차 문의(주문 확인이 필요 없는 문의)는 주문번호·문제 내용이 없어도 정상 처리한다. (LABELING_GUIDE.md v2 '답변 가능 여부')
@@ -172,6 +203,8 @@ def run_pipeline(client: anthropic.Anthropic, inquiry: dict, schemas: dict) -> d
                 "name": "주문 조회", "kind": "코드", "called": True,
                 "seconds": time.perf_counter() - started,
                 "result": order["result"],
+                "order_id": order_id,  # 실제로 조회·사용한 주문번호와 찾은 방법 (설계안 4-5-1, A 구현 때 추가)
+                "order_source": order_source,
             })
             if order["result"] == "NOT_FOUND":
                 raise Stop("주문 조회", f"주문번호 {order_id}가 주문 목록에 없음",
