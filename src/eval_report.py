@@ -171,7 +171,7 @@ def columns_for(mode: str):
 IMP_E2E_COLUMNS = [
     ("imp_role", "판정용 역할"), ("gold_text_order", "추출 정답(글에 적힌 번호, 빈칸=null)"), ("order_text_ok", "추출 정답 기준 주문번호"),
     ("pred_final_order", "최종 사용 주문"), ("order_source", "주문을 찾은 방법"), ("final_order_ok", "주문까지 맞음"),
-    ("wrong_order", "잘못 특정"), ("boundary_wrong", "경계 잘못 잡음"),
+    ("wrong_order", "잘못 특정"), ("wrong_order_kind", "잘못 특정 종류"), ("boundary_wrong", "경계 잘못 잡음"),
 ]
 IMP_EXTRACT_COLUMNS = [("imp_role", "판정용 역할"), ("gold_text_order", "추출 정답(글에 적힌 번호, 빈칸=null)"),
                        ("order_text_ok", "추출 정답 기준 주문번호")]

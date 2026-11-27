@@ -256,15 +256,25 @@ def main() -> int:
             return 2
 
     modes: dict[str, int] = {}
-    n_diff = 0
+    n_diff = n_base = 0
+    imp_runs = []
     saved_diff = []
     print(f"재채점 대상: results.csv가 있는 실행 {len(plan)}개 (보완 전 코드: {OLD_ROOT.relative_to(PROJECT)}\\src, 보완 후 코드: src)")
     for run in plan:
         modes[run["mode"]] = modes.get(run["mode"], 0) + 1
         a = json.loads((tmp / "old" / f"{run['run_id']}.json").read_text(encoding="utf-8"))
         b = json.loads((tmp / "new" / f"{run['run_id']}.json").read_text(encoding="utf-8"))
+        if run["cards_file"] == "cards_imp.xlsx":
+            # 판정용 실행(보완 후에 생김): 보완 전 코드에는 판정용 칸이 없어 전·후 비교 대상이 아니다.
+            # 대신 보완 후 코드로 다시 채점한 results.csv가 저장된 것과 같은지(판정용 열 포함) 본다.
+            cols, keys = vs_saved(run, b, exps.get(run["run_id"]))
+            imp_runs.append((run["run_id"], cols, keys))
+            print(f"  {run['run_id']} {run['mode']:8s} {run['split']} 카드 {len(b['rows']):3d}건 (cards_imp.xlsx, 판정용): "
+                  "보완 후 코드 재채점 vs 저장값 " + ("같음" if not cols and not keys else f"다름 - 열 {cols} / experiments {keys}"))
+            continue
         parts = diff_parts(a, b)
         n_diff += bool(parts)
+        n_base += 1
         cols, keys = vs_saved(run, a, exps.get(run["run_id"]))
         if cols or keys:
             saved_diff.append((run["run_id"], cols, keys))
@@ -280,12 +290,14 @@ def main() -> int:
     print(f"experiments.csv {len(exps)}줄 중 결과 폴더가 없는 줄 {len(no_folder)}개: {', '.join(no_folder) or '없음'}")
     print("\n[참고] 보완 전 코드의 재채점 vs 저장된 results.csv·experiments.csv (다시 만든 입력이 원래 채점을 재현하는지)")
     if not saved_diff:
-        print(f"  {len(plan)}개 실행 모두 같음")
+        print(f"  {n_base}개 실행 모두 같음")
     for rid, cols, keys in saved_diff:
         print(f"  {rid}: results.csv 다른 열 {cols or '없음'} / experiments.csv 다른 값 {keys or '없음'}")
-    print(f"\n결과: 보완 전·후 차이가 있는 실행 {n_diff}/{len(plan)}개 → " + ("통과(차이 0건)" if n_diff == 0 else "불통과"))
+    imp_bad = [r for r in imp_runs if r[1] or r[2]]
+    print(f"\n결과: 기존 실행 보완 전·후 차이 {n_diff}/{n_base}개 → " + ("통과(차이 0건)" if n_diff == 0 else "불통과")
+          + f" / 판정용 실행 {len(imp_runs)}개: 보완 후 코드 재채점 vs 저장값 다름 {len(imp_bad)}개")
     print(f"(임시 파일: {tmp})")
-    return 0 if n_diff == 0 else 1
+    return 0 if n_diff == 0 and not imp_bad else 1
 
 
 if __name__ == "__main__":

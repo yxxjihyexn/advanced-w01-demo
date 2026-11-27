@@ -185,6 +185,9 @@ def imp_fields_e2e(card: dict, rec: dict, row: dict) -> dict | None:
         "final_order_ok": row["status_ok"] and (pred_final == card["order"] if gold_ok else True),
         # 잘못 특정: 최종 상태가 정상인데 (정답이 정보 부족이거나 최종 주문 != 정답 주문)
         "wrong_order": rec["status"] == "ok" and (not gold_ok or pred_final != card["order"]),
+        # 잘못 특정의 종류 (정의는 그대로, 보고용 표시만: 사용자 결정 2026-11-27) (a) 다른 주문을 붙임 (b) 주문 없이 정상 통과
+        "wrong_order_kind": ("" if not (rec["status"] == "ok" and (not gold_ok or pred_final != card["order"]))
+                             else "(a) 다른 주문" if pred_final else "(b) 주문 없이 통과"),
         # 경계 잘못 잡음 (B 경계 카드만): 추출한 번호가 추출 정답과 다르고 비어 있지 않음
         "boundary_wrong": (row["ext_reached"] and row["pred_order"] != gold_text and row["pred_order"] != "")
         if extra["role"] == "B경계" else None,
@@ -209,10 +212,12 @@ def summarize_imp_e2e(rows: list[dict]) -> tuple[dict, list[tuple[str, str, str]
         fo = sum(1 for r in rs if r["final_order_ok"])
         to = sum(1 for r in reached if r["order_text_ok"])
         wo = sum(1 for r in rs if r["wrong_order"])
+        wa = sum(1 for r in rs if r["wrong_order_kind"].startswith("(a)"))
         numbers.update({f"imp_{key}_n": len(rs), f"imp_{key}_final_order_ok": fo, f"imp_{key}_order_text_ok": to,
-                        f"imp_{key}_ext_reached": len(reached), f"imp_{key}_wrong_order": wo})
+                        f"imp_{key}_ext_reached": len(reached), f"imp_{key}_wrong_order": wo,
+                        f"imp_{key}_wrong_order_a": wa, f"imp_{key}_wrong_order_b": wo - wa})
         value = (f"주문까지 맞음 {frac(fo, len(rs))} / 추출 정답 기준 주문번호 {frac(to, len(reached))} (추출까지 간 건) / "
-                 f"잘못 특정 {wo}건")
+                 f"잘못 특정 {wo}건 ((a) 다른 주문 {wa} / (b) 주문 없이 통과 {wo - wa})")
         if role == "B경계":
             bw = sum(1 for r in rs if r["boundary_wrong"])
             numbers[f"imp_{key}_boundary_wrong"] = bw
@@ -221,7 +226,11 @@ def summarize_imp_e2e(rows: list[dict]) -> tuple[dict, list[tuple[str, str, str]
     judged = [r for r in rows if r["imp_role"] not in ("B보완근거", "B확인")]
     numbers["imp_wrong_order_judged"] = sum(1 for r in judged if r["wrong_order"])
     numbers["imp_wrong_order_all"] = sum(1 for r in rows if r["wrong_order"])
-    lines.append((sec, "잘못 특정 합계 (판정 대상 / 전체)", f"{numbers['imp_wrong_order_judged']}건 / {numbers['imp_wrong_order_all']}건"))
+    kinds = lambda rs: (sum(1 for r in rs if r["wrong_order_kind"].startswith("(a)")),  # noqa: E731
+                        sum(1 for r in rs if r["wrong_order_kind"].startswith("(b)")))
+    (ja, jb), (aa, ab) = kinds(judged), kinds(rows)
+    lines.append((sec, "잘못 특정 합계 (판정 대상 / 전체)", f"{numbers['imp_wrong_order_judged']}건 / {numbers['imp_wrong_order_all']}건 "
+                  f"(판정 대상: (a) 다른 주문 {ja}, (b) 주문 없이 통과 {jb} / 전체: (a) {aa}, (b) {ab})"))
     return numbers, lines
 
 

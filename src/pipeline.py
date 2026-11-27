@@ -39,6 +39,16 @@ NEEDS_ORDER = {"배송", "품질", "환불·교환"}
 # 글에 주문번호를 말하려던 흔적이 있는지(ORD 표기, '주문번호', '주문 1234'). 흔적이 있는데 읽을 수 없으면 정보 부족으로 계속 멈춘다.
 ORDER_HINT = re.compile(r"(?<![A-Za-z])ord(?![A-Za-z])|주문\s*번호|주문\s*\d", re.I)
 
+# 고도화 A-0 (eval/IMPROVE_DESIGN.md 5-1, 2026-11-27): 실험 변수 EXP_VARIANT에 'A0_route_only'가 있을 때만 켠다(기본은 꺼짐).
+# 분류가 '주문번호만 부족'이라고 한 글을 분류에서 멈추지 않고 추출까지 보낸다. 상품명+구매일 검색은 없다(A에서 붙일 자리).
+# 추출도 주문번호를 못 찾으면 지금처럼 정보 부족(부족한 정보: 주문번호)으로 멈춘다. 바뀌는 것은 멈춘 단계(분류→추출)와 호출 수뿐이어야 한다.
+A0_VARIANT = "A0_route_only"
+A0_STOP_REASON = "A-0: 주문번호만 부족해 추출 뒤 판단, 추출에서도 주문번호 없음"
+
+
+def a0_enabled() -> bool:
+    return A0_VARIANT in {t.strip() for t in config.VARIANT.split(",") if t.strip()}
+
 
 class Stop(Exception):
     """파이프라인을 여기서 멈춘다는 신호. kind는 'insufficient'(정보 부족) 또는 'error'(오류)."""
@@ -99,10 +109,14 @@ def run_pipeline(client: anthropic.Anthropic, inquiry: dict, schemas: dict) -> d
         safety_risk = bool(cls["parsed"].get("safety_risk"))
         record["safety_risk"] = safety_risk
         skip_order_check = is_review or safety_risk
+        a0_routed = False
         if cls["parsed"]["answerable"] is False:
             missing = cls["parsed"]["missing_info"]
             remaining = [m for m in missing if "주문번호" not in m] if skip_order_check else missing
-            if remaining:
+            if remaining and a0_enabled() and not skip_order_check and all("주문번호" in m for m in missing):
+                a0_routed = True  # A-0: 주문번호만 부족 → 분류에서 멈추지 않고 추출 뒤 판단
+                record["notes"].append("A-0: 분류가 주문번호만 부족하다고 해 추출까지 보냄")
+            elif remaining:
                 raise Stop("분류", "답변 불가 (정보 부족)", remaining, "insufficient")
         category = cls["parsed"]["category"]
 
@@ -123,6 +137,8 @@ def run_pipeline(client: anthropic.Anthropic, inquiry: dict, schemas: dict) -> d
             raise Stop("추출", "환각 의심: " + "; ".join(ext["hallucination_flags"]), [], "error")
         ext_p = ext["parsed"]
         order_id = ext_p["order_id"]
+        if a0_routed and order_id is None:  # A-0: 검색 기능이 없으니 지금처럼 정보 부족으로 멈춘다 (A에서는 여기서 상품명+구매일로 찾음)
+            raise Stop("추출", A0_STOP_REASON, ["주문번호"], "insufficient")
         # 리뷰형 글과 안전 위험 글은 주문번호가 없어도 멈추지 않는다.
         # 리뷰형은 문제 내용이 없어도(칭찬만 있어도) 멈추지 않는다. (LABELING_GUIDE.md v2)
         # 정보·절차 문의(주문 확인이 필요 없는 문의)는 주문번호·문제 내용이 없어도 정상 처리한다. (LABELING_GUIDE.md v2 '답변 가능 여부')
