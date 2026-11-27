@@ -58,6 +58,12 @@ def score_extract(card: dict, res: dict) -> dict:
         if halluc:
             wrong.append("환각 주문번호·상품")
     row["wrong"] = wrong
+    # 판정용 카드(card_set imp)일 때만: 추출 정답(글에 적힌 번호) 기준 채점 칸을 덧붙인다 (설계안 4-5-1 (4)). 위의 칸·wrong은 그대로
+    from src.imp_extra import extra_for
+    extra = extra_for(card)
+    if extra is not None:
+        gold_text = "" if extra["text_order"] == "null" else extra["text_order"]
+        row.update({"imp_role": extra["role"], "gold_text_order": gold_text, "order_text_ok": usable and pred_order == gold_text})
     return row
 
 
@@ -163,6 +169,19 @@ def summarize_extract(rows: list[dict]) -> dict:
         ("토큰", "입력 / 출력", f"{tc['input']:,} / {tc['output']:,}"),
         ("토큰", "캐시 쓰기 / 캐시 읽기", f"{tc['cache_write']:,} / {tc['cache_read']:,}"),
     ] + unit_price_lines(rows, "추출")
+    imp_rows = [r for r in rows if "imp_role" in r]  # 판정용 실행일 때만 '추출 정답 기준 주문번호' 줄을 더한다
+    if imp_rows:
+        from src.eval_metrics import IMP_ROLE_KEYS
+        from src.imp_extra import ROLE_LABEL, ROLE_ORDER
+        ok = sum(1 for r in imp_rows if r["order_text_ok"])
+        numbers.update({"imp_order_text_ok": ok, "imp_n": len(imp_rows)})
+        lines.append(("판정용 지표", "추출 정답 기준 주문번호 (글에 적힌 번호, 판정용 전체)", frac(ok, len(imp_rows))))
+        for role in ROLE_ORDER:
+            rs = [r for r in imp_rows if r["imp_role"] == role]
+            if rs:
+                k = sum(1 for r in rs if r["order_text_ok"])
+                numbers[f"imp_{IMP_ROLE_KEYS[role]}_order_text_ok"] = k
+                lines.append(("판정용 지표", f"  {ROLE_LABEL[role]}", frac(k, len(rs))))
     return {"numbers": numbers, "lines": lines}
 
 

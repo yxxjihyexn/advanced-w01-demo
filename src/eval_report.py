@@ -167,6 +167,24 @@ def columns_for(mode: str):
     return {"e2e": E2E_COLUMNS, "extract": EXTRACT_COLUMNS, "score": SCORE_COLUMNS, "merged": MERGED_COLUMNS}.get(mode, CLASSIFY_COLUMNS)
 
 
+# 판정용 카드(card_set imp) 실행에서만 덧붙이는 열 (2026-11-27, 설계안 4-5-1 (5)). 기존 열 목록은 그대로 둔다.
+IMP_E2E_COLUMNS = [
+    ("imp_role", "판정용 역할"), ("gold_text_order", "추출 정답(글에 적힌 번호, 빈칸=null)"), ("order_text_ok", "추출 정답 기준 주문번호"),
+    ("pred_final_order", "최종 사용 주문"), ("order_source", "주문을 찾은 방법"), ("final_order_ok", "주문까지 맞음"),
+    ("wrong_order", "잘못 특정"), ("boundary_wrong", "경계 잘못 잡음"),
+]
+IMP_EXTRACT_COLUMNS = [("imp_role", "판정용 역할"), ("gold_text_order", "추출 정답(글에 적힌 번호, 빈칸=null)"),
+                       ("order_text_ok", "추출 정답 기준 주문번호")]
+
+
+def columns_for_rows(mode: str, rows: list[dict]):
+    """기존 열 + (판정용 카드 줄이 있을 때만) 판정용 열."""
+    cols = columns_for(mode)
+    if any("imp_role" in r for r in rows):
+        cols = cols + (IMP_E2E_COLUMNS if mode == "e2e" else IMP_EXTRACT_COLUMNS if mode in ("extract", "merged") else [])
+    return cols
+
+
 def gold_summary(r: dict) -> str:
     state = "정상" if r["gold_status"] == "ok" else "정보 부족"
     return f"{r['gold_cat']} / {state} / 주문 {r.get('gold_order') or '없음'} / 우선순위 {r.get('gold_prio') or '-'}"
@@ -188,7 +206,7 @@ def pred_summary(r: dict, mode: str) -> str:
 
 
 def write_results_csv(path: Path, rows: list[dict], mode: str) -> None:
-    cols = columns_for(mode)
+    cols = columns_for_rows(mode, rows)
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow([label for _, label in cols])
@@ -261,7 +279,7 @@ def write_excel(path: Path, info: list[tuple[str, str]], lines: list[tuple[str, 
         wb.save(path)
         return
 
-    cols = columns_for(mode)
+    cols = columns_for_rows(mode, rows)
     ws2 = wb.create_sheet("건별 결과")
     ws2.append([label for _, label in cols])
     for c in ws2[1]:

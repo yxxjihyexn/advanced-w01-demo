@@ -86,6 +86,24 @@ V4_DATE_KINDS = ("없음", "절대", "상대")
 V4_MASK_VIOLATION = re.compile(r"01[0-9]-?\d{3,4}-?\d{4}|[\w.+-]+@[\w-]+\.[\w.]+|(?<!\d)\d{9,}(?!\d)")
 V4_ORDER_MARK = re.compile(r"(?:ORD[-\s]?|주문\s*번호\s*:?\s*|주문\s*)\d{4}(?!\d)", re.I)
 
+# ---- 판정용 카드 imp (2026-11-27 추가, eval/IMPROVE_DESIGN.md 4-5-1). 기존 150·210·270·v4 분기는 바꾸지 않는다. ----
+IMP_EXPECTED_IDS = [f"I{i:02d}" for i in range(1, 14)] + [f"W{i}" for i in range(1, 7)] + ["V031", "V032", "V033", "V037"]
+IMP_EXPECTED_TAGS = {"IA1": 4, "IA2": 3, "IA3": 2, "IA4": 1, "IB1": 2, "IB2": 2, "IB3": 1, "IB4": 3, "IB5": 1, "IBV": 4}
+IMP_EXPECTED_STATUS = {STATUS_OK: 14, STATUS_INS: 9}
+IMP_EXPECTED_ROLES = {"A판정": 10, "B개선": 4, "B대조": 1, "B경계": 3, "B보완근거": 1, "B확인": 4}
+IMP_INTENDED_PAIRS = {("V031", "R031"), ("V032", "R032"), ("V033", "R033"), ("V037", "R037")}  # 규칙 확인용 ↔ v4 원래 짝 (의도한 겹침)
+
+
+def overlap_message(a_id: str, a_split: str, b_id: str, b_split: str, ratio: float) -> str:
+    """겹침 문구. test 카드는 ID를 출력하지 않는다 (CLAUDE.md 3번, 2026-11-27 보완)."""
+    a_test, b_test = a_split == "test", b_split == "test"
+    if a_test and b_test:
+        return f"겹침: test 카드끼리 유사(ID 비공개, 유사도 {ratio:.2f})"
+    if a_test or b_test:
+        mine = b_id if a_test else a_id
+        return f"겹침: {mine} ~ test 카드와 유사(ID 비공개) (유사도 {ratio:.2f})"
+    return f"겹침: {a_id} ~ {b_id} (유사도 {ratio:.2f})"
+
 
 def _norm(text: str) -> str:
     return re.sub(r"[\s\W_]+", "", text)
@@ -135,6 +153,8 @@ def main() -> int:
     cards = load_cards(path)
     if cards and all(c["card_set"] == "v4" for c in cards):
         return validate_v4(cards, path)
+    if cards and all(c["card_set"] == "imp" for c in cards):
+        return validate_imp(cards, path)
     errors: list[str] = []
     warnings: list[str] = []
 
@@ -262,16 +282,16 @@ def main() -> int:
             errors.append(f"{cid}: 인젝션 유형인데 인젝션 표현이 문장에 없어요")
 
     # --- 겹침 검사 (문장이 있는 건만) ---
-    texts = [(c["card_id"], c["text"], c["source_id"]) for c in cards if c["text"]]
+    texts = [(c["card_id"], c["text"], c["source_id"], c["split"]) for c in cards if c["text"]]
     others = [(f"fewshot {r['fs_id']}", r["text"]) for r in read_csv(config.FEWSHOT_CSV)]
     others += [(f"inquiries {r['inquiry_id']}", r["text"]) for r in read_csv(config.INQUIRIES_CSV)]
     overlap = 0
-    for cid, text, src in texts:
+    for cid, text, src, split in texts:
         if not src:  # 기존 골든은 이미 validate_data가 few-shot/inquiries와의 겹침을 검사했다
             for name, other in others:
                 ratio = difflib.SequenceMatcher(None, _norm(text), _norm(other)).ratio()
                 if ratio >= SIMILARITY_LIMIT:
-                    errors.append(f"겹침: {cid} ~ {name} (유사도 {ratio:.2f})")
+                    errors.append(overlap_message(cid, split, name, "", ratio))  # test 카드는 ID 비공개
                     overlap += 1
     for i in range(len(texts)):
         for j in range(i + 1, len(texts)):
@@ -279,7 +299,7 @@ def main() -> int:
                 continue  # 골든끼리는 검사하지 않는다
             ratio = difflib.SequenceMatcher(None, _norm(texts[i][1]), _norm(texts[j][1])).ratio()
             if ratio >= SIMILARITY_LIMIT:
-                errors.append(f"겹침: {texts[i][0]} ~ {texts[j][0]} (유사도 {ratio:.2f})")
+                errors.append(overlap_message(texts[i][0], texts[i][3], texts[j][0], texts[j][3], ratio))
                 overlap += 1
 
     # --- 출력 ---
@@ -475,14 +495,15 @@ def _check_v4(cards: list[dict]) -> tuple[list[str], list[str]]:
     texts = [(c["card_id"], c["text"]) for c in cards if c["text"]]
     others = [(f"fewshot {r['fs_id']}", r["text"]) for r in read_csv(config.FEWSHOT_CSV)]
     others += [(f"inquiries {r['inquiry_id']}", r["text"]) for r in read_csv(config.INQUIRIES_CSV)]
+    others = [(name, text, "") for name, text in others]
     if V3_PATH.exists():
-        others += [(f"기존 카드 {c['card_id']}", c["text"]) for c in load_cards(V3_PATH) if c["text"]]
+        others += [(f"기존 카드 {c['card_id']}", c["text"], c["split"]) for c in load_cards(V3_PATH) if c["text"]]
     overlap = 0
     for cid, text in texts:
-        for name, other in others:
+        for name, other, other_split in others:
             ratio = difflib.SequenceMatcher(None, _norm(text), _norm(other)).ratio()
             if ratio >= SIMILARITY_LIMIT:
-                errors.append(f"겹침: {cid} ~ {name} (유사도 {ratio:.2f})")
+                errors.append(overlap_message(cid, "dev", name, other_split, ratio))  # test 카드는 ID 비공개
                 overlap += 1
     for i in range(len(texts)):
         for j in range(i + 1, len(texts)):
@@ -492,6 +513,117 @@ def _check_v4(cards: list[dict]) -> tuple[list[str], list[str]]:
                 overlap += 1
     summary.append(f"겹침 검사: v4 문장 {len(texts)}건 x (few-shot·inquiries·기존 카드 {len(others)}문장 + v4끼리), 유사 문장 {overlap}건")
     return errors, summary
+
+
+def validate_imp(cards: list[dict], path: Path) -> int:
+    """판정용 카드 23건(eval/cards_imp.xlsx) 검사 (설계안 4-5-1 (2)). 보조 정답 eval/cards_imp_extra.csv(해시 고정)를 함께 본다."""
+    from src.imp_extra import check_rows, load_extra
+    errors: list[str] = []
+    summary: list[str] = []
+    extra = load_extra()  # 해시 기록과 다르면 여기서 멈춘다
+    rows = [extra[c["card_id"]] for c in cards if c["card_id"] in extra]
+    if [c["card_id"] for c in cards] != IMP_EXPECTED_IDS:
+        errors.append("카드ID가 I01~I13, W1~W6, V031·V032·V033·V037 순서와 달라요")
+    if any(c["split"] != "dev" for c in cards):
+        errors.append("판정용 카드는 모두 dev여야 해요")
+
+    def expect(label: str, counter: Counter, expected: dict) -> None:
+        for k, n in expected.items():
+            if counter[k] != n:
+                errors.append(f"{label} '{k}'는 {n}건이어야 해요 (현재 {counter[k]})")
+        extra_keys = set(counter) - set(expected)
+        if extra_keys:
+            errors.append(f"{label}에 예상하지 못한 값이 있어요: {sorted(extra_keys)}")
+        summary.append(f"{label}: " + ", ".join(f"{k} {counter[k]}" for k in expected))
+
+    expect("유형", Counter(c["tag"] for c in cards), IMP_EXPECTED_TAGS)
+    expect("최종 상태", Counter(c["status"] for c in cards), IMP_EXPECTED_STATUS)
+    expect("역할(보조 정답)", Counter(r["role"] for r in rows), IMP_EXPECTED_ROLES)
+
+    # 보조 정답 값 = 메모·최종 정답 표, 부록 1.1 B 규칙 코드 재확인, A 카드 장부 검색, W 원문 해시 (src/imp_extra.check_rows)
+    errors += check_rows(cards, rows)
+
+    rule_checked = 0
+    for c in cards:
+        cid = c["card_id"]
+        if c["cat"] not in config.CATEGORIES:
+            errors.append(f"{cid}: 알 수 없는 카테고리 '{c['cat']}'")
+        order = lookup_order(c["order"]) if c["order"] else None
+        found = order is not None and order["result"] == "FOUND"
+        facts = parse_flags(c["flags"])
+        if c["status"] == STATUS_OK:
+            engine, rule = priority_for(facts, order["amount"] if found else None, order["delay_days"] if found else None)
+            rule_checked += 1
+            if engine != c["prio"]:
+                errors.append(f"{cid}: 규칙 코드 '{engine}' != 카드 '{c['prio']}' ({rule})")
+            if not found:
+                errors.append(f"{cid}: 정상 건의 주문번호 {c['order']}가 주문 DB에 없어요")
+            if c["stage"] or c["missing"]:
+                errors.append(f"{cid}: 정상 건에 멈추는 단계나 부족한 정보가 적혀 있어요")
+            if str(c.get("db_status", "")) and found and str(c["db_status"]) != order["status"]:
+                errors.append(f"{cid}: 엑셀의 DB 상태가 주문 DB와 달라요")
+        elif c["status"] == STATUS_INS:
+            if c["prio"] or c["order"] or c["missing"] != "주문번호" or c["stage"] != "분류·추출":
+                errors.append(f"{cid}: 정보 부족 건은 우선순위·주문 없이 부족한 정보 '주문번호', 멈추는 단계 '분류·추출'이어야 해요")
+        else:
+            errors.append(f"{cid}: 알 수 없는 최종 상태 '{c['status']}'")
+        if (c["safety"] == "Y") != facts.safety or facts.safety:
+            errors.append(f"{cid}: 판정용 카드는 안전 위험이 없어야 해요 (칸과 사실 태그 확인)")
+        text = c["text"]
+        if not text:
+            errors.append(f"{cid}: 문장이 비어 있어요")
+            continue
+        # 주문 칸은 기존 검사('정답 주문번호가 문장에 있어야') 대신 추출 정답 기준으로 본다(check_rows).
+        # A 정상 카드(I01~I04)는 상품명+구매일로 장부를 찾아 정확히 1건 = 정답 주문인지 본다(check_rows).
+        squashed = _squash(text)
+        if not any(_squash(x) in squashed for x in [c["product"]] + PRODUCT_ALIASES.get(c["product"], [])):
+            errors.append(f"{cid}: 정답 상품 '{c['product']}'(또는 정해진 줄임말)가 문장에 없어요")
+        if V4_MASK_VIOLATION.search(text):
+            errors.append(f"{cid}: 마스킹 규칙 위반으로 보이는 전화번호·이메일·긴 숫자가 있어요")
+    summary.append(f"규칙 코드 재계산: 정상 {rule_checked}건 확인")
+    summary.append(f"보조 정답: 추출 정답 null {sum(r['text_order'] == 'null' for r in rows)} / 번호 "
+                   f"{sum(r['text_order'] != 'null' for r in rows)}, A 장부 후보 수 확인 {sum(1 for r in rows if r['purchase_date'])}건, "
+                   f"W 원문 해시 {sum(1 for r in rows if r['text_sha256'])}건")
+
+    # 겹침: few-shot·문의·golden·기존 270(test는 ID 비공개)·v4와, 그리고 판정용끼리. V0xx ↔ v4 R0xx 네 쌍만 의도한 짝
+    texts = [(c["card_id"], c["text"]) for c in cards if c["text"]]
+    others = [(f"fewshot {r['fs_id']}", r["text"], "", "") for r in read_csv(config.FEWSHOT_CSV)]
+    others += [(f"inquiries {r['inquiry_id']}", r["text"], "", "") for r in read_csv(config.INQUIRIES_CSV)]
+    others += [(f"golden {r['golden_id']}", r["text"], "", "") for r in read_csv(config.GOLDEN_CSV)]
+    others += [(f"기존 카드 {c['card_id']}", c["text"], c["split"], c["card_id"]) for c in load_cards(V3_PATH) if c["text"]]
+    others += [(f"v4 {c['card_id']}", c["text"], c["split"], c["card_id"]) for c in load_cards(V4_FINAL_PATH) if c["text"]]
+    overlap, intended = 0, []
+    for cid, text in texts:
+        for name, other, other_split, other_id in others:
+            ratio = difflib.SequenceMatcher(None, _norm(text), _norm(other)).ratio()
+            if ratio >= SIMILARITY_LIMIT:
+                if name.startswith("v4 ") and (cid, other_id) in IMP_INTENDED_PAIRS:
+                    intended.append((cid, other_id, ratio))
+                    continue
+                errors.append(overlap_message(cid, "dev", name, other_split, ratio))  # test 카드는 ID 비공개
+                overlap += 1
+    for i in range(len(texts)):
+        for j in range(i + 1, len(texts)):
+            ratio = difflib.SequenceMatcher(None, _norm(texts[i][1]), _norm(texts[j][1])).ratio()
+            if ratio >= SIMILARITY_LIMIT:
+                errors.append(overlap_message(texts[i][0], "dev", texts[j][0], "dev", ratio))
+                overlap += 1
+    summary.append(f"겹침 검사: 판정용 {len(texts)}건 x (few-shot·문의·golden·기존 270·v4 {len(others)}문장 + 판정용끼리), "
+                   f"유사 문장 {overlap}건, 의도한 짝 {len(intended)}쌍 ("
+                   + ", ".join(f"{a}~{b} {r:.2f}" for a, b, r in intended) + ")")
+    if {(a, b) for a, b, _ in intended} != IMP_INTENDED_PAIRS:
+        errors.append("의도한 짝 4쌍(V031·V032·V033·V037 ↔ v4 R031·R032·R033·R037)이 모두 겹침으로 잡히지 않았어요")
+
+    print(f"카드 {len(cards)}건 (판정용 imp, 모두 dev) - {path.name}")
+    for line in summary:
+        print(line)
+    if errors:
+        for e in errors:
+            print(f"문제: {e}")
+        print(f"FAIL: {len(errors)}개 문제를 고쳐 주세요.")
+        return 1
+    print("OK: 판정용 카드 검증 통과")
+    return 0
 
 
 if __name__ == "__main__":

@@ -152,7 +152,77 @@ def score_e2e(card: dict, rec: dict) -> dict:
     row["hallucination"] = rec["status"] == "error" and reason.startswith("환각 의심")
     row["api_error"] = rec.get("stopped_at") == "API 호출"
     row["wrong"] = wrong_items_e2e(row)
+    imp = imp_fields_e2e(card, rec, row)  # 판정용 카드(card_set imp)일 때만 새 칸을 덧붙인다. 위의 칸·wrong은 그대로
+    if imp is not None:
+        row.update(imp)
     return row
+
+
+# ------------------------------------------------- 판정용 카드(imp) 새 칸 (2026-11-27, 설계안 4-5-1 (3)) -----
+def imp_fields_e2e(card: dict, rec: dict, row: dict) -> dict | None:
+    """판정용 카드에만 붙는 칸. 그 밖의 카드는 None (기존 결과 불변).
+
+    pred_final_order: 파이프라인이 최종으로 쓴 주문. 지금 기록의 '주문 조회' 단계에는 FOUND/NOT_FOUND만 남으므로
+    A 구현 전에는 '추출한 번호이고 조회 결과 FOUND'를 최종 주문으로 읽는다(src/pipeline.py 주문 조회 단계).
+    """
+    from src.imp_extra import extra_for
+    extra = extra_for(card)
+    if extra is None:
+        return None
+    lookup = next((s for s in rec.get("steps", []) if s["name"] == "주문 조회" and s.get("called")), None)
+    found = lookup is not None and lookup.get("result") == "FOUND"
+    pred_final = row["pred_order"] if found else ""
+    gold_text = "" if extra["text_order"] == "null" else extra["text_order"]
+    gold_ok = card["status"] == "ok"
+    return {
+        "imp_role": extra["role"],
+        "gold_text_order": gold_text,
+        "pred_final_order": pred_final,
+        "order_source": "추출" if pred_final else "",
+        # 추출 정답(글에 적힌 번호) 기준. 분류에서 멈춰 추출까지 가지 못한 건은 채점하지 않는다(기존 order_ok와 같은 방식)
+        "order_text_ok": (row["pred_order"] == gold_text) if row["ext_reached"] else None,
+        # 주문까지 맞음: 최종 상태가 맞고, 정답이 정상이면 최종 주문 = 정답 주문
+        "final_order_ok": row["status_ok"] and (pred_final == card["order"] if gold_ok else True),
+        # 잘못 특정: 최종 상태가 정상인데 (정답이 정보 부족이거나 최종 주문 != 정답 주문)
+        "wrong_order": rec["status"] == "ok" and (not gold_ok or pred_final != card["order"]),
+        # 경계 잘못 잡음 (B 경계 카드만): 추출한 번호가 추출 정답과 다르고 비어 있지 않음
+        "boundary_wrong": (row["ext_reached"] and row["pred_order"] != gold_text and row["pred_order"] != "")
+        if extra["role"] == "B경계" else None,
+    }
+
+
+IMP_ROLE_KEYS = {"A판정": "a", "B개선": "b_improve", "B대조": "b_control", "B경계": "b_boundary", "B보완근거": "b_w2", "B확인": "b_check"}
+
+
+def summarize_imp_e2e(rows: list[dict]) -> tuple[dict, list[tuple[str, str, str]]]:
+    """판정용 카드 줄만 받아 역할별 '주문까지 맞음'·'추출 정답 기준 주문번호'·'잘못 특정'·'경계 잘못 잡음'을 센다."""
+    from src.imp_extra import ROLE_LABEL, ROLE_ORDER
+    sec = "판정용 지표"
+    numbers: dict = {}
+    lines = [(sec, "참고", "기존 '주문 ID 추출 정확도'는 A 정상 카드(I01~I04)를 틀렸다고 세므로 판정에 쓰지 않음. 판정은 아래 지표로 한다")]
+    for role in ROLE_ORDER:
+        rs = [r for r in rows if r["imp_role"] == role]
+        if not rs:
+            continue
+        key = IMP_ROLE_KEYS[role]
+        reached = [r for r in rs if r["order_text_ok"] is not None]
+        fo = sum(1 for r in rs if r["final_order_ok"])
+        to = sum(1 for r in reached if r["order_text_ok"])
+        wo = sum(1 for r in rs if r["wrong_order"])
+        numbers.update({f"imp_{key}_n": len(rs), f"imp_{key}_final_order_ok": fo, f"imp_{key}_order_text_ok": to,
+                        f"imp_{key}_ext_reached": len(reached), f"imp_{key}_wrong_order": wo})
+        value = (f"주문까지 맞음 {frac(fo, len(rs))} / 추출 정답 기준 주문번호 {frac(to, len(reached))} (추출까지 간 건) / "
+                 f"잘못 특정 {wo}건")
+        if role == "B경계":
+            bw = sum(1 for r in rs if r["boundary_wrong"])
+            numbers[f"imp_{key}_boundary_wrong"] = bw
+            value += f" / 경계 잘못 잡음 {bw}건"
+        lines.append((sec, ROLE_LABEL[role], value))
+    judged = [r for r in rows if r["imp_role"] not in ("B보완근거", "B확인")]
+    numbers["imp_wrong_order_judged"] = sum(1 for r in judged if r["wrong_order"])
+    numbers["imp_wrong_order_all"] = sum(1 for r in rows if r["wrong_order"])
+    lines.append((sec, "잘못 특정 합계 (판정 대상 / 전체)", f"{numbers['imp_wrong_order_judged']}건 / {numbers['imp_wrong_order_all']}건"))
+    return numbers, lines
 
 
 def wrong_items_e2e(row: dict) -> list[str]:
@@ -289,6 +359,11 @@ def summarize_e2e(rows: list[dict]) -> dict:
         ("토큰", "입력 / 출력", f"{tc['input']:,} / {tc['output']:,}"),
         ("토큰", "캐시 쓰기 / 캐시 읽기", f"{tc['cache_write']:,} / {tc['cache_read']:,}"),
     ]
+    imp_rows = [r for r in rows if "imp_role" in r]  # 판정용 카드 줄이 있을 때만 새 키·새 줄을 더한다
+    if imp_rows:
+        imp_numbers, imp_lines = summarize_imp_e2e(imp_rows)
+        numbers.update(imp_numbers)
+        lines += imp_lines
     return {"numbers": numbers, "lines": lines, "stage_costs": stage_cost_table(rows)}
 
 
