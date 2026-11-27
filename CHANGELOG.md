@@ -1,5 +1,14 @@
 # 변경 기록
 
+## 2026-11-27 평가셋 v4(40건, 측정 전용) 동결과 기준 측정 (헤드리스(claude -p) 방식으로 측정)
+
+- 설계·근거: `eval/V4_DESIGN.md`, `eval/V4_ANSWER_DESIGN.md`, `eval/V4_TEXT_DRAFT.md`, 원래 문장 보관 `eval/V4_VARIANT_CANDIDATES.md`(평가에 쓰지 않음). 실제 고객 말투에 가까운 별도 세트(R001~R040, 모두 dev, 카드 세트 v4). 기존 270건·test·가이드·프롬프트·규칙은 바꾸지 않았다. test 1/3회 그대로.
+- 코드: 새 `src/cards_spec_v4.py`·`src/build_cards_v4.py`. `src/validate_cards.py`에 v4 검사(분포·보조 열 재계산·날짜 표현·마스킹·주문번호 표시·기존 270건과 겹침) 추가, `src/validate_data.py`에 `--orders-draft`(원본은 그대로 두고 임시 합본으로 검사) 추가. 기존 150·210·270건 검사 출력은 수정 전후 차이 0줄.
+- 날짜 확인 1콜(평가 기록 아님): 헤드리스 호출에 실제 오늘 날짜가 들어간다(모델 답 2026-11-27). 그래서 v4 측정은 같은 날 연달아 돌렸다.
+- 동결: `eval/cards_v4.xlsx`(sha256 ce2d8574…bc4e), `data/orders.csv`에 ORD-1158~1183(26건) 합침, 백업 `archive/orders_before_v4.csv`(= 이전 orders.csv, 4d2841ab…560a). 해시는 `eval/cards_v4.sha256.txt`.
+  - **동결 직후 문제와 조치**: 처음 합칠 때 글자 모드로 다시 써서 줄바꿈이 `\r\r\n`으로 깨졌다(CSV 값은 같음). 깨진 파일은 `archive/orders_v4_merged_broken_newlines.csv`, 처음 해시 기록은 `archive/cards_v4.sha256_first_record.txt`에 보관하고, orders.csv를 '백업본 바이트 그대로 + 초안 26줄'로 다시 만들었다(sha256 64d3fcc1…712b). 합치는 코드(`build_cards_v4.append_draft_bytes`, `validate_data.orders_with_draft`)를 바이트 방식으로 고쳤다. 측정 전에 바로잡았다.
+- 측정(같은 날 12:15~12:23, 410콜, 벽시계 420초, 환산 $0.168, 5시간 한도 9.0%→9.0%): 격리 분류 40/40, 격리 스코어 30/30, 격리 추출 40/40, 종단 전부 맞음 39/40 · 39/40 · 40/40, 최종 상태 40/40(3회), 놓친 건 0/10, 잘못 막은 건 0/30. 틀린 카드는 R035(정답 하 → 모델 중, 종단 3회 중 2회). 실행 번호 `20261127-1215-bd4b`, `-1216-f4c2`, `-1216-ed08`, `-1217-c7d4`, `-1219-8904`, `-1221-8b9c`(experiments.csv 이름 V4-base, V4-base-e2e1~3). 기존 270건 결과와는 카드 구성이 달라 참고 비교만 한다.
+
 ## 2026-11-25 requirements.txt 정리
 
 - 새 가상환경(임시)에서 설치·`check_setup`·전체 모듈 import·Streamlit 서버 응답을 확인한 뒤 사용자 승인으로 `requirements.txt`에서 fastapi, starlette, uvicorn, httptools, watchfiles, websockets, torch, torchvision, torchaudio, sympy, networkx, mpmath 12줄을 삭제(44→32줄). 임시 requirements·임시 가상환경 삭제, `CLEANUP_CANDIDATES.md`에 '처리됨' 표시. 모델 호출 없음.

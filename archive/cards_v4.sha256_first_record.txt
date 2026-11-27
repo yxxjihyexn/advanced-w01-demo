@@ -1,0 +1,5 @@
+cards_v4.xlsx sha256: ce2d85747037768be36699298a0fcb519a0407498bc7734242d36b3dff12bc4e
+orders.csv sha256 (v4 주문 26건을 합친 뒤): a3e1b0101a49f0d75c541d21470df0b6470b5b33125fb47bdca80de60f9a5236
+archive/orders_before_v4.csv sha256 (합치기 전 백업): 4d2841abc010450f0c58ca31e8979e3fed43df7d39cc7746695d859feb4b560a
+eval/orders_v4_draft.csv sha256: 1fca9e46d1eba35dd0dc67cb62e67f460956aa82856c7cac6c4bb4112d7b7c82
+cards_v3.xlsx sha256 (동결 기록과 같음을 확인): 50aa73aee3e4ff137243c0185091a0107410dc04540d4eda351ad46b92a3a33d

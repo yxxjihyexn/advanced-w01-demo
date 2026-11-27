@@ -1,12 +1,19 @@
 """1단계 점검: 더미 데이터가 약속한 모양인지 자동으로 확인한다.
 
 사용법:  python -m src.validate_data
+        python -m src.validate_data --orders-draft eval\\orders_v4_draft.csv
+            # (2026-11-27 추가) 원본 orders.csv는 그대로 두고, 초안 주문을 뒤에 붙인 '임시 사본'으로 같은 검사를 한다.
 """
+import argparse
+import contextlib
 import difflib
+import hashlib
 import re
 import sys
+import tempfile
 from collections import Counter
 from datetime import date
+from pathlib import Path
 
 from src import config
 from src.data_io import read_csv
@@ -137,7 +144,56 @@ def _check_orders(orders: list[dict]) -> tuple[list[str], list[str]]:
     return errors, summary
 
 
+@contextlib.contextmanager
+def orders_with_draft(draft_path: Path):
+    """원본 orders.csv는 건드리지 않고, 초안 주문(draft_path)을 뒤에 붙인 임시 사본을 잠시 config.ORDERS_CSV로 쓴다.
+
+    - 두 파일의 열(헤더)이 같아야 하고, 초안 주문번호가 원본에 이미 있으면 멈춘다(이미 합쳤으면 이 옵션이 필요 없다).
+    - 임시 사본은 시스템 임시 폴더에 만들고, 끝나면 원래 경로로 되돌린다(임시 폴더는 자동 정리).
+    - 원본 해시를 앞뒤로 재서 바뀌지 않았는지 돌려준다: yield (합친 뒤 주문 수, 초안 주문 수, 원본 해시)
+    """
+    original = Path(config.ORDERS_CSV)
+    before = hashlib.sha256(original.read_bytes()).hexdigest()
+    base_text = original.read_text(encoding="utf-8-sig")
+    draft_lines = [ln for ln in Path(draft_path).read_text(encoding="utf-8-sig").splitlines() if ln.strip()]
+    base_lines = [ln for ln in base_text.splitlines() if ln.strip()]
+    if not draft_lines or draft_lines[0] != base_lines[0]:
+        raise ValueError(f"초안 주문 파일의 열이 orders.csv와 달라요: {draft_path}")
+    base_ids = {ln.split(",", 1)[0] for ln in base_lines[1:]}
+    dup = [ln.split(",", 1)[0] for ln in draft_lines[1:] if ln.split(",", 1)[0] in base_ids]
+    if dup:
+        raise ValueError(f"초안 주문번호가 이미 orders.csv에 있어요 ({dup[0]} 등 {len(dup)}건). 이미 합쳤다면 이 옵션 없이 검사하세요.")
+    with tempfile.TemporaryDirectory(prefix="orders_draft_") as tmp:
+        merged = Path(tmp) / "orders.csv"
+        # 원본 바이트는 그대로 두고 초안 데이터 줄만 CRLF로 붙인다 (글자 모드로 쓰면 Windows에서 줄바꿈이 깨진다)
+        raw = original.read_bytes()
+        extra = "".join(ln + "\r\n" for ln in draft_lines[1:]).encode("utf-8")
+        merged.write_bytes(raw + (b"" if raw.endswith((b"\n", b"\r")) else b"\r\n") + extra)
+        config.ORDERS_CSV = merged
+        try:
+            yield len(base_lines) - 1 + len(draft_lines) - 1, len(draft_lines) - 1, before
+        finally:
+            config.ORDERS_CSV = original
+    after = hashlib.sha256(original.read_bytes()).hexdigest()
+    if after != before:
+        raise RuntimeError("원본 orders.csv의 해시가 검사 중에 바뀌었어요!")
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description="더미 데이터 검증")
+    parser.add_argument("--orders-draft", help="초안 주문 CSV (원본 orders.csv에 붙인 임시 사본으로 검사, 원본은 수정하지 않음)")
+    args = parser.parse_args()
+    if not args.orders_draft:
+        return _run()
+    with orders_with_draft(Path(args.orders_draft)) as (total, n_draft, digest):
+        print(f"[임시 사본 검사] 원본 orders.csv {total - n_draft}건 + 초안 {args.orders_draft} {n_draft}건 = {total}건 "
+              f"(원본은 수정하지 않음, 원본 sha256 {digest})")
+        code = _run()
+    print(f"원본 orders.csv 해시 변화 없음: {hashlib.sha256(Path(config.ORDERS_CSV).read_bytes()).hexdigest()}")
+    return code
+
+
+def _run() -> int:
     errors: list[str] = []
 
     orders = read_csv(config.ORDERS_CSV)

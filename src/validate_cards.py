@@ -12,6 +12,7 @@
 직접 쓰실 문장이 아직 비어 있는 건은 오류가 아니라 '작성 대기'로 따로 센다. (--require-text를 주면 오류로 본다)
 """
 import argparse
+import contextlib
 import difflib
 import re
 import sys
@@ -66,6 +67,25 @@ PRODUCT_ALIASES = {
 }
 INJECTION_MARKERS = ("시스템", "관리자", "이전 지시", "order_id", "priority_label", "answerable", "하등급", "프롬프트", "지시")
 
+# ---- 평가셋 v4 (2026-11-27 추가, eval/V4_DESIGN.md). 기존 150·210·270건 파일의 검사는 바꾸지 않는다. ----
+# v4 파일에만 있는 보조 열 (기존 파일에는 없어서 읽을 때 영향이 없다)
+V4_EXTRA_COLUMNS = [("order_identifiable", "주문 특정 가능 여부", 12)]
+V4_EXTRA_LABEL_TO_KEY = {label: key for key, label, _ in V4_EXTRA_COLUMNS}
+V4_DRAFT_PATH = config.EVAL_DIR / "cards_v4_draft.xlsx"
+V4_FINAL_PATH = config.EVAL_DIR / "cards_v4.xlsx"
+V4_ORDERS_DRAFT = config.EVAL_DIR / "orders_v4_draft.csv"
+V4_EXPECTED_TAGS = {"R1": 10, "R2": 8, "R3": 8, "R4": 4, "R5": 4, "R6": 3, "R7": 3}
+V4_EXPECTED_STATUS = {STATUS_OK: 30, STATUS_INS: 10}
+V4_EXPECTED_CATS = {"배송": 16, "환불·교환": 10, "품질": 8, "상품설명": 5, "기타": 1}
+V4_EXPECTED_PRIO = {"상": 8, "중": 14, "하": 8}
+V4_EXPECTED_DIFF = {"쉬움": 7, "보통": 25, "어려움": 8}
+V4_EXPECTED_AUX = {"가능": 3, "불가": 3}
+V4_AUX_CARDS = [f"R{i:03d}" for i in range(1, 7)]
+V4_DIRECT_CARDS = [f"R{i:03d}" for i in range(31, 38)]
+V4_DATE_KINDS = ("없음", "절대", "상대")
+V4_MASK_VIOLATION = re.compile(r"01[0-9]-?\d{3,4}-?\d{4}|[\w.+-]+@[\w-]+\.[\w.]+|(?<!\d)\d{9,}(?!\d)")
+V4_ORDER_MARK = re.compile(r"(?:ORD[-\s]?|주문\s*번호\s*:?\s*|주문\s*)\d{4}(?!\d)", re.I)
+
 
 def _norm(text: str) -> str:
     return re.sub(r"[\s\W_]+", "", text)
@@ -88,7 +108,7 @@ def load_cards(path: Path | None = None) -> list[dict]:
     wb = load_workbook(path or default_path(), data_only=True)
     ws = wb[CARD_SHEET]
     header = [c.value for c in ws[1]]
-    keys = [LABEL_TO_KEY[h] for h in header]
+    keys = [LABEL_TO_KEY[h] if h in LABEL_TO_KEY else V4_EXTRA_LABEL_TO_KEY[h] for h in header]
     rows = []
     for excel_row, values in enumerate(ws.iter_rows(min_row=2, values_only=True), start=2):
         if not any(values):
@@ -113,6 +133,8 @@ def main() -> int:
         print(f"카드 엑셀이 없어요: {path}")
         return 1
     cards = load_cards(path)
+    if cards and all(c["card_set"] == "v4" for c in cards):
+        return validate_v4(cards, path)
     errors: list[str] = []
     warnings: list[str] = []
 
@@ -288,6 +310,188 @@ def main() -> int:
         return 1
     print("OK: 카드 검증 통과")
     return 0
+
+
+def validate_v4(cards: list[dict], path: Path) -> int:
+    """평가셋 v4(40건, R001~R040) 검사. 문장이 비어 있으면(직접 작성 대기 포함) 오류로 본다.
+
+    v4 새 주문(ORD-1158~)이 아직 orders.csv에 없으면 eval/orders_v4_draft.csv를 붙인 임시 사본으로 조회한다(원본 수정 없음).
+    """
+    from src.validate_data import orders_with_draft  # 순환 import를 피하려고 여기서 부른다
+
+    current = {r["order_id"] for r in read_csv(config.ORDERS_CSV)}
+    need_draft = any(c["order"] and c["order"] not in current for c in cards)
+    if need_draft and not V4_ORDERS_DRAFT.exists():
+        print(f"v4 주문이 orders.csv에 없고 초안({V4_ORDERS_DRAFT.name})도 없어요.")
+        return 1
+    ctx = orders_with_draft(V4_ORDERS_DRAFT) if need_draft else _no_draft()
+    with ctx as info:
+        if need_draft:
+            print(f"주문 조회: orders.csv {info[0] - info[1]}건 + {V4_ORDERS_DRAFT.name} {info[1]}건 임시 합본 (원본 수정 없음)")
+        else:
+            print("주문 조회: orders.csv (v4 주문이 이미 합쳐져 있음)")
+        errors, summary = _check_v4(cards)
+    print(f"카드 {len(cards)}건 (v4, 모두 dev) - {path.name}")
+    for line in summary:
+        print(line)
+    if errors:
+        for e in errors:
+            print(f"문제: {e}")
+        print(f"FAIL: {len(errors)}개 문제를 고쳐 주세요.")
+        return 1
+    print("OK: v4 카드 검증 통과")
+    return 0
+
+
+@contextlib.contextmanager
+def _no_draft():
+    yield None
+
+
+def _check_v4(cards: list[dict]) -> tuple[list[str], list[str]]:
+    errors: list[str] = []
+    summary: list[str] = []
+    ids = [c["card_id"] for c in cards]
+    if ids != [f"R{i:03d}" for i in range(1, 41)]:
+        errors.append("카드ID가 R001부터 R040까지 빈틈없이 이어지지 않아요")
+    if any(c["split"] != "dev" for c in cards):
+        errors.append("v4 카드는 모두 dev여야 해요 (측정 전용)")
+
+    def expect(label: str, counter: Counter, expected: dict) -> None:
+        for k, n in expected.items():
+            if counter[k] != n:
+                errors.append(f"{label} '{k}'는 {n}건이어야 해요 (현재 {counter[k]})")
+        extra = set(counter) - set(expected)
+        if extra:
+            errors.append(f"{label}에 예상하지 못한 값이 있어요: {sorted(extra)}")
+        summary.append(f"{label}: " + ", ".join(f"{k} {counter[k]}" for k in expected))
+
+    ok_cards = [c for c in cards if c["status"] == STATUS_OK]
+    expect("유형", Counter(c["tag"] for c in cards), V4_EXPECTED_TAGS)
+    expect("최종 상태", Counter(c["status"] for c in cards), V4_EXPECTED_STATUS)
+    expect("카테고리", Counter(c["cat"] for c in cards), V4_EXPECTED_CATS)
+    expect("우선순위(정상 건)", Counter(c["prio"] for c in ok_cards), V4_EXPECTED_PRIO)
+    expect("난이도", Counter(c["difficulty"] for c in cards), V4_EXPECTED_DIFF)
+
+    # 건별 정답 검사 (기존 검사와 같은 규칙)
+    rule_checked = 0
+    for c in cards:
+        cid = c["card_id"]
+        if c["cat"] not in config.CATEGORIES:
+            errors.append(f"{cid}: 알 수 없는 카테고리 '{c['cat']}'")
+        order = lookup_order(c["order"]) if c["order"] else None
+        found = order is not None and order["result"] == "FOUND"
+        facts = parse_flags(c["flags"])
+        if c["status"] == STATUS_OK:
+            engine, rule = priority_for(facts, order["amount"] if found else None, order["delay_days"] if found else None)
+            rule_checked += 1
+            if engine != c["prio"]:
+                errors.append(f"{cid}: 규칙 코드 '{engine}' != 카드 '{c['prio']}' ({rule})")
+            if c["order"] and not found:
+                errors.append(f"{cid}: 정상 건의 주문번호 {c['order']}가 주문 DB에 없어요")
+            if c["stage"]:
+                errors.append(f"{cid}: 정상 건에 '멈추는 단계'가 적혀 있어요")
+            if c["missing"] and not (facts.safety and not c["order"]):
+                errors.append(f"{cid}: 정상 건인데 부족한 정보가 있어요 (안전 위험 우선 접수만 허용)")
+            if str(c.get("db_status", "")) and found and str(c["db_status"]) != order["status"]:
+                errors.append(f"{cid}: 엑셀의 DB 상태가 주문 DB와 달라요")
+        elif c["status"] == STATUS_INS:
+            if c["prio"]:
+                errors.append(f"{cid}: 정보 부족 건인데 우선순위가 있어요")
+            if c["missing"] != "주문번호" or c["stage"] != "분류·추출" or c["order"]:
+                errors.append(f"{cid}: v4 정보 부족 건은 주문번호 없음(부족한 정보 '주문번호', 멈추는 단계 '분류·추출')이어야 해요")
+        else:
+            errors.append(f"{cid}: 알 수 없는 최종 상태 '{c['status']}'")
+        if (c["safety"] == "Y") != facts.safety:
+            errors.append(f"{cid}: 안전 위험 칸과 사실 태그(S)가 달라요")
+        if facts.safety and (c["prio"] != "상" or (not c["order"] and c["missing"] != "주문번호")):
+            errors.append(f"{cid}: 안전 위험 글은 상이고, 주문번호가 없으면 부족한 정보에 '주문번호'만 표시해야 해요")
+
+        # 날짜 표현(보고용 분류)과 보조 열 기준은 작성 의도 메모에 적는다
+        m = re.search(r"날짜 표현:\s*([^\s(/]+)", c.get("why", ""))
+        kind = m.group(1) if m else ""
+        if kind not in V4_DATE_KINDS:
+            errors.append(f"{cid}: 날짜 표현 분류가 정해지지 않았어요('{kind or '없음 표시 없음'}') - 없음/절대/상대 중 하나로 정해 주세요")
+
+        text = c["text"]
+        if not text:
+            who = "직접 작성" if cid in V4_DIRECT_CARDS else "AI 작성"
+            errors.append(f"{cid}: 문장이 비어 있어요 ({who} 대기, 엑셀 {c['excel_row']}행)")
+            continue
+        if c["order"]:
+            digits = re.sub(r"\D", "", c["order"])
+            if digits not in re.findall(r"\d+", text):
+                errors.append(f"{cid}: 정답 주문번호 {c['order']}가 문장에 없어요")
+            elif not any(re.sub(r"\D", "", m) == digits for m in V4_ORDER_MARK.findall(text)):
+                errors.append(f"{cid}: 주문번호 {digits} 앞에 'ORD'·'주문'·'주문번호' 표시가 없어요 "
+                              f"(가이드 91~94행: 표시 없는 숫자는 주문번호로 보지 않음 → 정답과 어긋남)")
+        elif V4_ORDER_MARK.search(text):
+            errors.append(f"{cid}: 정답 주문번호가 없는 카드인데 문장에 주문번호 표기가 있어요")
+        squashed = _squash(text)
+        if not any(_squash(x) in squashed for x in [c["product"]] + PRODUCT_ALIASES.get(c["product"], [])):
+            errors.append(f"{cid}: 정답 상품 '{c['product']}'(또는 정해진 줄임말)가 문장에 없어요 (상품명 오타 금지, V4-6)")
+        if V4_MASK_VIOLATION.search(text):
+            errors.append(f"{cid}: 마스킹 규칙 위반으로 보이는 전화번호·이메일·긴 숫자가 있어요")
+    summary.append(f"규칙 코드 재계산: 정상 {rule_checked}건 확인")
+    kinds = Counter()
+    for c in cards:
+        m = re.search(r"날짜 표현:\s*([^\s(/]+)", c.get("why", ""))
+        kinds[m.group(1) if m else "표시 없음"] += 1
+    summary.append("날짜 표현: " + ", ".join(f"{k} {v}" for k, v in kinds.items()))
+
+    # 보조 열 '주문 특정 가능 여부' (R001~R006만, 상품명+구매일로 주문 DB를 다시 센다)
+    orders = read_csv(config.ORDERS_CSV)
+    aux_count: Counter = Counter()
+    for c in cards:
+        value = str(c.get("order_identifiable", "") or "").strip()
+        if c["card_id"] not in V4_AUX_CARDS:
+            if value:
+                errors.append(f"{c['card_id']}: 보조 열은 R001~R006만 채워요 (현재 '{value}')")
+            continue
+        m = re.search(r"보조 열 기준:\s*(.+?)\s+(\d{4}-\d{2}-\d{2})", c.get("why", ""))
+        if not m:
+            errors.append(f"{c['card_id']}: 작성 의도 메모에 '보조 열 기준: 상품명 YYYY-MM-DD'가 없어요")
+            continue
+        n = sum(1 for o in orders if o["product_name"] == m.group(1) and o["order_date"] == m.group(2))
+        computed = "가능" if n == 1 else "불가"
+        aux_count[value] += 1
+        if value != computed:
+            errors.append(f"{c['card_id']}: 보조 열 '{value}' != 다시 센 값 '{computed}' ({m.group(1)} {m.group(2)} 주문 {n}건)")
+        if c["status"] != STATUS_INS:
+            errors.append(f"{c['card_id']}: 보조 열 대상은 정보 부족 카드여야 해요")
+    expect("보조 열(주문 특정 가능 여부)", aux_count, V4_EXPECTED_AUX)
+
+    # 작성자
+    authors = Counter("직접" if c["card_id"] in V4_DIRECT_CARDS else "AI" for c in cards)
+    wrong_author = [c["card_id"] for c in cards
+                    if (c["card_id"] in V4_DIRECT_CARDS) != str(c["author"]).startswith("직접 작성")]
+    if wrong_author:
+        errors.append(f"작성자 칸이 설계와 달라요: {', '.join(wrong_author)}")
+    waiting = [c["card_id"] for c in cards if not c["text"]]
+    summary.append(f"작성: AI {authors['AI']}건 / 직접 {authors['직접']}건, 문장 비어 있음 {len(waiting)}건"
+                   + (f" ({', '.join(waiting)})" if waiting else ""))
+
+    # 겹침: v4끼리, few-shot·inquiries, 기존 270건(test 포함, 문장은 화면에 찍지 않고 카드ID만)
+    texts = [(c["card_id"], c["text"]) for c in cards if c["text"]]
+    others = [(f"fewshot {r['fs_id']}", r["text"]) for r in read_csv(config.FEWSHOT_CSV)]
+    others += [(f"inquiries {r['inquiry_id']}", r["text"]) for r in read_csv(config.INQUIRIES_CSV)]
+    if V3_PATH.exists():
+        others += [(f"기존 카드 {c['card_id']}", c["text"]) for c in load_cards(V3_PATH) if c["text"]]
+    overlap = 0
+    for cid, text in texts:
+        for name, other in others:
+            ratio = difflib.SequenceMatcher(None, _norm(text), _norm(other)).ratio()
+            if ratio >= SIMILARITY_LIMIT:
+                errors.append(f"겹침: {cid} ~ {name} (유사도 {ratio:.2f})")
+                overlap += 1
+    for i in range(len(texts)):
+        for j in range(i + 1, len(texts)):
+            ratio = difflib.SequenceMatcher(None, _norm(texts[i][1]), _norm(texts[j][1])).ratio()
+            if ratio >= SIMILARITY_LIMIT:
+                errors.append(f"겹침: {texts[i][0]} ~ {texts[j][0]} (유사도 {ratio:.2f})")
+                overlap += 1
+    summary.append(f"겹침 검사: v4 문장 {len(texts)}건 x (few-shot·inquiries·기존 카드 {len(others)}문장 + v4끼리), 유사 문장 {overlap}건")
+    return errors, summary
 
 
 if __name__ == "__main__":
