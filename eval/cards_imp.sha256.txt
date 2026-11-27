@@ -1,0 +1,10 @@
+# 판정용 카드 23건(cards_imp) 동결 기록 2026-11-27 (사용자 승인). 이후 카드·정답 수정 금지
+a138caefa755398d9f24ca01b5eed21a7233b6817ddb9d805402f0665bc65ba0  cards_imp.xlsx
+52257b24512271a30c9749809e08d9f83ef32bef22728052872c333e3c6438e5  data/orders.csv (판정용 새 주문 11건 ORD-1184~1194를 합친 뒤)
+64d3fcc1de3bdcb0b4a3f8ab7f96f0f7aa85e707527f47ef2de10ff187f3712b  archive/orders_before_imp.csv (합치기 전 백업 = 이전 orders.csv)
+eb769a860137a8ae2e8a157ee40fa89a21844d36978adb497e586ca3093bb60a  eval/orders_imp_draft.csv (새 주문 초안)
+a138caefa755398d9f24ca01b5eed21a7233b6817ddb9d805402f0665bc65ba0  eval/cards_imp_draft.xlsx (동결 원본 초안, cards_imp.xlsx와 같은 내용)
+50aa73aee3e4ff137243c0185091a0107410dc04540d4eda351ad46b92a3a33d  cards_v3.xlsx (기존 270건, 기록과 같음 확인)
+ce2d85747037768be36699298a0fcb519a0407498bc7734242d36b3dff12bc4e  cards_v4.xlsx (v4 40건, 기록과 같음 확인)
+a701af8e15245342dd95a4be6329c0dd454147e09d5efc58deedfe8807e111a2  data/LABELING_GUIDE_ADDENDUM_AB_v1.1.md (정답 기준 부록 1.1)
+1b152509dad9ef0758c3913445672b69404e9b829b5d2fbb838738c2a31b5988  data/LABELING_GUIDE.md (가이드 v2)

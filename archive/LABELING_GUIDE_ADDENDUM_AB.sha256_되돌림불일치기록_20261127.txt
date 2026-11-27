@@ -1,0 +1,4 @@
+# 2026-11-27 확정 기록 (부록 A·B). 이후 수정 금지
+# 2026-11-27 보완 1회 (사용자 승인, W2 결정 (나): B-1 ⑤ 추가, 모델 측정 전). 보완 전 해시 d6bdf719…98fc1은 archive/LABELING_GUIDE_ADDENDUM_AB_W2보완전_20261127.sha256.txt
+300c5d7eb03202bc5f6b47265b57f7cd70496e8655a0a6fbc65a79c7c31c1d4e  data/LABELING_GUIDE_ADDENDUM_AB.md
+1b152509dad9ef0758c3913445672b69404e9b829b5d2fbb838738c2a31b5988  data/LABELING_GUIDE.md (참고: 가이드 v2, 변경 없음)

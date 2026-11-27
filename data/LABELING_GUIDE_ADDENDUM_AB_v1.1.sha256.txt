@@ -1,0 +1,4 @@
+# 2026-11-27 확정 기록 (부록 A·B 버전 1.1, 사용자 승인). 이후 수정 금지
+a701af8e15245342dd95a4be6329c0dd454147e09d5efc58deedfe8807e111a2  data/LABELING_GUIDE_ADDENDUM_AB_v1.1.md
+d6bdf719c993435be20c1839fec659e3a7d09fc4f14407ab3596a87258398fc1  data/LABELING_GUIDE_ADDENDUM_AB.md (참고: 버전 1.0, 수정하지 않고 보관, 확정 직전 재계산 일치)
+1b152509dad9ef0758c3913445672b69404e9b829b5d2fbb838738c2a31b5988  data/LABELING_GUIDE.md (참고: 가이드 v2, 변경 없음, 확정 직전 재계산 일치)

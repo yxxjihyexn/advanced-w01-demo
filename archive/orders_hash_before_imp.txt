@@ -1,0 +1,2 @@
+# 판정용 카드(cards_imp) 동결 직전 data/orders.csv 해시 (2026-11-27). 이 해시의 파일은 archive/orders_before_imp.csv
+64d3fcc1de3bdcb0b4a3f8ab7f96f0f7aa85e707527f47ef2de10ff187f3712b  data/orders.csv (v4 주문 합친 뒤 183행)
